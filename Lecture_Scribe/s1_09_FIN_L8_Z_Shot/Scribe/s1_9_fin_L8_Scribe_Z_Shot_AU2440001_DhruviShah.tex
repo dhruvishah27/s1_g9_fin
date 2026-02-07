@@ -1,0 +1,467 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+
+\setstretch{1.15}
+
+\begin{document}
+
+\begin{center}
+\textbf{CSE400 – Fundamentals of Probability in Computing}
+
+\vspace{0.5em}
+
+\textbf{Lecture 8: Gaussian, Uniform, Exponential, and Gamma Random Variables}
+\end{center}
+
+\section{Gaussian Random Variable}
+
+\subsection{1.1 Definition and Properties}
+
+\textbf{Definition:}\\
+A Gaussian random variable is one whose PDF can be written in the general form:
+\[
+f_X(x) = \frac{1}{\sqrt{2\pi\sigma^2}}
+\exp\!\left(-\frac{(x - m)^2}{2\sigma^2}\right)
+\]
+
+Notation:
+\[
+X \sim \mathcal{N}(m, \sigma^2)
+\]
+
+Special case:
+\[
+m = 0,\ \sigma^2 = 1 \quad \Rightarrow \quad \text{Standard Normal Distribution}
+\]
+
+The PDF integrates to 1:
+\[
+\int_{-\infty}^{\infty} f_X(x)\,dx = 1
+\]
+
+The CDF is defined as:
+\[
+F_X(x) = \Pr(X \le x)
+\]
+
+\subsection{1.2 Moments and Central Moments}
+
+For a continuous random variable (CRV):
+\[
+\mathbb{E}[(X - \mu_X)^n]
+= \int (x - \mu_X)^n f_X(x)\,dx
+\]
+
+For a discrete RV:
+\[
+\mathbb{E}[(X - \mu_X)^n]
+= \sum_k (x_k - \mu_X)^n \Pr_X(x_k)
+\]
+
+\subsubsection*{Special cases:}
+
+\begin{itemize}
+\item \( n = 0 \):
+\[
+\mathbb{E}[(X - \mu_X)^0] = \mathbb{E}[1] = 1
+\]
+
+\item \( n = 1 \):
+\[
+\mathbb{E}[X - \mu_X]
+= \mathbb{E}[X] - \mu_X
+= \mu_X - \mu_X = 0
+\]
+
+\item \( n = 2 \) (Variance):
+\[
+\sigma_X^2 = \mathbb{E}[(X - \mu_X)^2]
+\]
+\[
+= \mathbb{E}[X^2] - 2\mu_X \mathbb{E}[X] + \mu_X^2
+\]
+\[
+\boxed{\sigma_X^2 = \mathbb{E}[X^2] - \mu_X^2}
+\]
+\end{itemize}
+
+\subsection{1.3 Skewness}
+
+For \( n = 3 \):
+
+\textbf{Skewness (measure of symmetry of the PDF):}
+\[
+c_s = \frac{\mathbb{E}[(X - \mu_X)^3]}{\sigma_X^3}
+\]
+
+\begin{itemize}
+\item \( c_s > 0 \): PDF is \textbf{right-skewed}
+\item \( c_s < 0 \): PDF is \textbf{left-skewed}
+\end{itemize}
+
+\subsection{1.4 Kurtosis}
+
+For \( n = 4 \):
+
+\textbf{Kurtosis:}
+\[
+c_k = \mathbb{E}[(X - \mu_X)^4]
+\]
+
+Note:
+\[
+\mathbb{E}[(X - \mu_X)^4] \neq \mathbb{E}[X - \mu_X]^4
+\]
+
+Interpretation given on slide:
+\begin{quote}
+“The RV \(X\) will have a large peak near the mean (\(\mu_X\)).”
+\end{quote}
+
+\subsection{1.5 Linearity of Expectation (Theorem)}
+
+For any constants \(a\) and \(b\):
+\[
+\mathbb{E}[aX + b] = a\,\mathbb{E}[X] + b
+\]
+
+For any function \(g(x)\) that is a sum of several functions:
+\[
+g(x) = g_1(x) + g_2(x) + \cdots + g_N(x)
+\]
+
+\[
+\mathbb{E}\!\left[\sum_{k=1}^{N} g_k(X)\right]
+= \sum_{k=1}^{N} \mathbb{E}[g_k(X)]
+\]
+
+Definition of expectation:
+\[
+\mathbb{E}[X] = \int x\, f_X(x)\,dx
+\]
+
+\section{Standard Forms: Error Function, $\Phi$-Function, Q-Function}
+
+\subsection{Error Function}
+
+\[
+\mathrm{erf}(x)
+= \frac{2}{\sqrt{\pi}} \int_{0}^{x} e^{-t^2}\,dt
+\]
+
+\subsection{Complementary Error Function}
+
+\[
+\mathrm{erfc}(x)
+= 1 - \mathrm{erf}(x)
+= \frac{2}{\sqrt{\pi}} \int_{x}^{\infty} e^{-t^2}\,dt
+\]
+
+\subsection{$\Phi$-Function (CDF of Standard Normal)}
+
+\[
+\Phi(x)
+= \frac{1}{\sqrt{2\pi}}
+\int_{-\infty}^{x}
+\exp\!\left(-\frac{t^2}{2}\right) dt
+\]
+
+\subsection{Q-Function (Gaussian Tail Function)}
+
+\[
+Q(x)
+= \frac{1}{\sqrt{2\pi}}
+\int_{x}^{\infty}
+\exp\!\left(-\frac{t^2}{2}\right) dt
+\]
+
+\textbf{Note:}
+\[
+Q(x) = 1 - \Phi(x)
+\]
+
+\section{Relation Between $\Phi$-Function and Q-Function}
+
+\subsection{Evaluating the CDF of a Gaussian RV}
+
+\[
+F_X(x)
+= \int_{-\infty}^{x}
+\frac{1}{\sqrt{2\pi\sigma^2}}
+\exp\!\left(-\frac{(y - m)^2}{2\sigma^2}\right) dy
+\]
+
+Substitution:
+\[
+t = \frac{y - m}{\sigma}
+\]
+
+\[
+F_X(x) = \Phi\!\left(\frac{x - m}{\sigma}\right)
+\]
+
+\subsection{Evaluating Tail Probabilities}
+
+\[
+\Pr(X > x)
+= \int_{x}^{\infty}
+\frac{1}{\sqrt{2\pi\sigma^2}}
+\exp\!\left(-\frac{(y - m)^2}{2\sigma^2}\right)\,dy
+\]
+\[
+\Pr(X > x)
+= Q\!\left(\frac{x - m}{\sigma}\right)
+\]
+
+\subsection{Key Identities}
+
+\[
+Q(x) = 1 - \Phi(x)
+\]
+
+\[
+F_X(x) = 1 - Q\!\left(\frac{x - m}{\sigma}\right)
+\]
+
+\section{Gaussian Random Variable – Worked Example}
+
+\subsection{Given PDF}
+
+\[
+f_X(x)
+= \frac{1}{\sqrt{8\pi}}
+\exp\!\left(-\frac{(x + 3)^2}{8}\right)
+\]
+
+Comparing with:
+\[
+f_X(x)
+= \frac{1}{\sqrt{2\pi\sigma^2}}
+\exp\!\left(-\frac{(x - m)^2}{2\sigma^2}\right)
+\]
+
+We identify:
+\[
+m = -3,\quad \sigma^2 = 4,\quad \sigma = 2
+\]
+
+Gaussian relations:
+\[
+F_X(x) = \Phi\!\left(\frac{x - m}{\sigma}\right)
+\]
+\[
+\Pr(X > x) = Q\!\left(\frac{x - m}{\sigma}\right)
+\]
+
+\subsection{Probability Calculations}
+
+\paragraph{(1) $\Pr(X \le 0)$}
+
+\[
+\Pr(X \le 0)
+= \Phi\!\left(\frac{3}{2}\right)
+= 1 - Q\!\left(\frac{3}{2}\right)
+\]
+
+\paragraph{(2) $\Pr(X > 4)$}
+
+\[
+\Pr(X > 4)
+= Q\!\left(\frac{7}{2}\right)
+\]
+
+\paragraph{(3) $\Pr(|X+3|<2)$}
+
+\[
+|X+3| < 2
+\Rightarrow -2 < X+3 < 2
+\Rightarrow -5 < X < -1
+\]
+
+\[
+\Pr(-5 < X < -1)
+= F_X(-1) - F_X(-5)
+\]
+
+\[
+= \Phi(1) - \Phi(-1)
+\]
+
+Using:
+\[
+\Phi(-x) = 1 - \Phi(x)
+\]
+
+\[
+\Pr(|X+3|<2)
+= 2\Phi(1) - 1
+= 1 - 2Q(1)
+\]
+
+\paragraph{(4) $\Pr(|X-2|>1)$}
+
+\[
+|X-2| > 1
+\Rightarrow X < 1 \ \text{or} \ X > 3
+\]
+
+\[
+\Pr(|X-2|>1)
+= \Pr(X<1) + \Pr(X>3)
+\]
+
+\[
+= F_X(1) + \Pr(X>3)
+\]
+
+\[
+= 1 - Q(2) + Q(3)
+\]
+
+
+\section{Application Examples of Gaussian Random Variable}
+
+\begin{itemize}
+\item The thermal noise voltage in an electronic circuit.
+\item The measurement error in a sensor reading, where\\
+Measured Value = True Value + Gaussian noise.
+\item The packet delay variation (jitter) in a communication network, where delays fluctuate around a mean value due to random congestion.
+\end{itemize}
+
+\section{Exercise: Problem Solving 2 (CDF Analysis)}
+
+\subsection{Given CDF}
+
+\[
+F_X(x) =
+\begin{cases}
+0, & x < 0 \\
+x^2, & 0 \le x \le 1 \\
+1, & x > 1
+\end{cases}
+\]
+
+Find:
+\begin{itemize}
+\item Mean (\(\mu_X\))
+\item Variance (\(\sigma_X^2\))
+\item Skewness (\(c_s\))
+\item Kurtosis (\(c_k\))
+\end{itemize}
+
+\subsection{Solution}
+\textbf{PDF:}
+\[
+f_X(x)
+= \frac{d}{dx} F_X(x)
+= 2x,\quad 0 \le x \le 1
+\]
+\textbf{Mean:}
+\[
+\mu_X
+= \int_{0}^{1} x(2x)\,dx
+= \frac{2}{3}
+\]
+\textbf{Variance:}
+\[
+\sigma_X^2
+= \int_{0}^{1} x^2(2x)\,dx - \mu_X^2
+\]
+\[
+= \frac{1}{2} - \frac{4}{9}
+= \frac{1}{18}
+\]
+\textbf{Skewness:}
+\[
+c_s
+= \frac{\mathbb{E}[(X-\mu)^3]}{\sigma^3}
+= -\frac{2\sqrt{2}}{5}
+\]
+\textbf{Kurtosis:}
+\[
+c_k
+= \frac{\mathbb{E}[(X-\mu)^4]}{\sigma^4}
+= \frac{12}{5}
+\]
+\textbf{Conclusion:}
+\begin{itemize}
+\item Distribution is \textbf{left-skewed}
+\item \textbf{Platykurtic} (lighter tails than Gaussian)
+\end{itemize}
+
+\section{Gaussian Modeling: From Noise to Math}
+
+\textbf{Motivation:} Why Probability? Because the World is Noisy
+
+\subsection*{The Reality}
+
+\begin{itemize}
+\item Sensors don’t give “flat” lines (thermal noise, interference).
+\item Repeated measurements form a “cloud” of uncertainty.
+\end{itemize}
+
+\subsection*{The Simulation}
+
+We model noise using the Gaussian RV:
+\[
+X \sim \mathcal{N}(\mu, \sigma^2)
+\]
+
+\textbf{Generative Formula:}
+\[
+X = \sigma Z + \mu
+\]
+
+Coding Task 1:
+\begin{quote}
+Transform standard randomness (\(Z\)) into a physical model (\(X\)).
+\end{quote}
+
+\textbf{Key statement on slide:}
+\begin{quote}
+Probability models the shape of uncertainty, not just exact values.
+\end{quote}
+
+\section{Density Estimation: Learning from Data}
+
+\textbf{Reality Check:} We don’t know \(\mu\) or \(\sigma\) in the field.\\\\
+\textbf{The Problem:}\\
+We only observe raw, noisy samples (a histogram).\\\\
+\textbf{The Solution:}\\
+We use Sample Statistics to estimate the distribution.
+\\\\
+Flow shown on slide:
+\begin{itemize}
+\item Raw Samples \(\{x_i\}\)
+\item Estimate \(\hat{\mu}, \hat{\sigma}\)
+\item Estimated PDF
+\end{itemize}
+
+\textbf{Key Concept:}
+\begin{quote}
+We estimate probability distributions, not deterministic functions.\\
+This “smooths” the noise into a predictive tool.
+\end{quote}
+
+\section{Applications: Network Systems}
+
+\subsection*{In-Class Focus: Packet Delay Modeling}
+
+\textbf{Case Study:} 500 ICMP Pings (Latency Analysis)\\\\
+\textbf{Scenario:}\\
+A server transmits packets. Delay varies due to queuing, congestion, and routing hops.
+\textbf{Engineering Goal:}
+\begin{itemize}
+\item Typical Delay (\(\mu\))
+\item Jitter (Variation) (\(\sigma\))
+\end{itemize}
+
+\textbf{Critical Discussion (as stated):}
+\begin{quote}
+Why is high jitter (\(\hat{\sigma}\)) more damaging to real-time video than a high constant delay (\(\hat{\mu}\))?
+\end{quote}
+
+\end{document}
