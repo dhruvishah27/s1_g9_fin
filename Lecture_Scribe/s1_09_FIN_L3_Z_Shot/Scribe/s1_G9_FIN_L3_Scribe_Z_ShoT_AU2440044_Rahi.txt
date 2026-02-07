@@ -1,0 +1,230 @@
+﻿\documentclass[11pt,a4paper]{article}
+
+
+% -------------------- PACKAGES --------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+
+
+% -------------------- HEADER & FOOTER --------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{CSE400}}
+\rhead{\textbf{Lecture 3 Scribe}}
+\cfoot{\thepage}
+
+
+% -------------------- TITLE --------------------
+\title{\textbf{CSE400: Fundamentals of Probability in Computing}\\
+\vspace{0.2cm}
+\large Lecture 3: Introduction to Probability Theory}
+\author{Instructor: Dr. Dhaval Patel, PhD\\
+SEAS, Ahmedabad University}
+\date{January 13, 2026}
+
+
+\begin{document}
+\maketitle
+\onehalfspacing
+
+
+% -------------------- INTRODUCTION --------------------
+\section{Introduction}
+
+
+This scribe is prepared as reference material for exam preparation and strictly follows the content covered in \textbf{Lecture 3: Introduction to Probability Theory}.  
+The lecture primarily focuses on course orientation, motivation, learning philosophy, and project structure.  
+No formal probability definitions, axioms, theorems, or numerical examples are introduced in this lecture.
+
+
+% -------------------- MINDSET --------------------
+\section{Learning Mindset}
+
+
+The lecture begins with an emphasis on the importance of mindset in learning.
+
+
+\subsection{Growth Mindset}
+The following characteristics of a growth mindset are highlighted:
+\begin{itemize}
+    \item Failure is viewed as an opportunity to grow
+    \item Willingness to try new things
+    \item Belief that abilities can be developed through effort
+    \item Challenges are seen as learning opportunities
+    \item Feedback is considered constructive
+\end{itemize}
+
+
+\subsection{Fixed Mindset}
+In contrast, a fixed mindset includes:
+\begin{itemize}
+    \item Failure is seen as a limitation
+    \item Avoidance of challenges
+    \item Belief that abilities are unchangeable
+    \item Tendency to give up when facing difficulty
+\end{itemize}
+
+
+% -------------------- COURSE OVERVIEW --------------------
+\section{Course Overview: CSE400}
+
+
+CSE400 is a foundational course designed to introduce probability concepts relevant to computing and engineering applications.
+
+
+\subsection{General Course Information}
+\begin{itemize}
+    \item Course Name: Fundamentals of Probability in Computing
+    \item Active learning platform: Campuswire
+    \item Course structure includes lectures, projects, and continuous assessment
+\end{itemize}
+
+
+% -------------------- MOTIVATION --------------------
+\section{Why Learn CSE400?}
+
+
+The importance of learning probability is motivated through:
+\begin{itemize}
+    \item Daily life conversations involving uncertainty
+    \item Decision-making in uncertain environments
+\end{itemize}
+
+
+\subsection{Engineering Applications}
+The lecture highlights the relevance of probability in the following areas:
+\begin{itemize}
+    \item Speech Recognition
+    \item Radar Systems
+    \item Communication Networks
+\end{itemize}
+
+
+These applications are introduced at a conceptual level to motivate the course.
+
+
+% -------------------- INSTRUCTION TEAM --------------------
+\section{Instruction Team}
+
+
+\subsection{Instructor}
+\begin{itemize}
+    \item \textbf{Dr. Dhaval Patel}, Associate Professor
+    \item Area of interest includes:
+    \begin{itemize}
+        \item Machine Learning
+        \item Computing and Networks
+        \item Reinforcement Learning
+        \item Intelligent Transportation Systems
+        \item Behaviour Modelling using AI
+    \end{itemize}
+\end{itemize}
+
+
+\subsection{Teaching Assistants}
+The lecture introduces multiple teaching assistants along with their academic year, research focus, and official university email IDs.
+
+
+% -------------------- ACTIVE LEARNING --------------------
+\section{Active Learning and Interaction}
+
+
+\subsection{Campuswire Platform}
+Campuswire is used to facilitate:
+\begin{itemize}
+    \item Anonymous participation during lectures
+    \item Collaborative learning and doubt resolution
+    \item Real-time feedback through polls
+    \item Direct communication with instructors and TAs
+\end{itemize}
+
+
+% -------------------- SCHEDULE --------------------
+\section{Lecture Schedule}
+
+
+\subsection{Lecture Sessions}
+\begin{itemize}
+    \item Section 1: 9:30 AM to 11:00 AM (Tuesday, Thursday), GICT Room 136
+    \item Section 2: 1:00 PM to 2:30 PM (Tuesday, Thursday), GICT Room 137
+\end{itemize}
+
+
+\subsection{TA Hours}
+\begin{itemize}
+    \item Mode: In-person / Online
+    \item Timings: To be announced
+\end{itemize}
+
+
+% -------------------- COMMUNICATION --------------------
+\section{Communication Guidelines}
+
+
+\begin{itemize}
+    \item Queries should be posted on Campuswire
+    \item Direct messages are encouraged for private discussions
+    \item External engagement opportunities include UGRP-8 and offline projects
+\end{itemize}
+
+
+% -------------------- PROJECT OVERVIEW --------------------
+\section{Project Component Overview}
+
+
+\subsection{Weightage}
+The project contributes \textbf{30\%} to the overall course evaluation.
+
+
+\subsection{Project Milestones}
+The project is divided into six milestones:
+\begin{enumerate}
+    \item Concept Evolution Maps
+    \item Mathematical Modelling
+    \item Coding: Simulation and Computation
+    \item Inference using Randomized Algorithms
+    \item Application of Randomized Algorithms
+    \item Bounds, Analysis, and Final Submission
+\end{enumerate}
+
+
+% -------------------- SCRIBE GUIDELINES --------------------
+\section{Scribe Guidelines}
+
+
+\begin{itemize}
+    \item Lecture scribes are assigned to groups
+    \item Purpose is to reflect lecture content accurately
+    \item Scribes serve as exam-oriented reference material
+    \item Expected length: 8--10 pages
+\end{itemize}
+
+
+% -------------------- UGRP --------------------
+\section{Undergraduate Research Programme (UGRP)}
+
+
+The lecture introduces:
+\begin{itemize}
+    \item Philosophy of undergraduate research
+    \item Multidisciplinary learning approach
+    \item 4D Model: Discover, Design, Develop, Deliver
+    \item Examples of past UGRP scholars and research outcomes
+\end{itemize}
+
+
+% -------------------- CONCLUSION --------------------
+\section{Conclusion}
+
+
+Lecture 3 serves as an introductory and orientation session for CSE400.  
+It focuses on motivation, course structure, evaluation methodology, and research exposure.  
+No formal probability theory concepts such as definitions, axioms, theorems, proofs, or worked examples are covered in this lecture.
+
+
+\end{document}
