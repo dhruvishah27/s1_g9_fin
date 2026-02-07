@@ -1,0 +1,235 @@
+\documentclass[12pt]{article}
+
+% ---------------- Packages ----------------
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{setspace}
+
+\onehalfspacing
+
+% ---------------- Title ----------------
+\title{\textbf{CSE400 -- Fundamentals of Probability in Computing}\\
+Lecture 8: Gaussian, Uniform, Exponential, and Gamma Random Variables}
+
+\author{
+Name: Aadi Mehta\\
+AUID: AU2440095\\
+Group: S1\_G9\_FIN
+}
+
+\date{January 29, 2026}
+
+% ---------------- Document ----------------
+\begin{document}
+
+\maketitle
+
+% ---------------- Source ----------------
+\section*{Source}
+
+This lecture scribe is prepared strictly from the uploaded lecture slides (L8\_S1\_A.pdf).  
+No additional material has been added beyond the given context.
+
+% ---------------- Overview ----------------
+\section{Lecture Outline}
+
+\begin{itemize}
+\item Gaussian Random Variable
+\item Definition and Properties
+\item Q-function and Error Function
+\item Uniform, Exponential, Laplace, and Gamma Random Variables
+\item Examples and In-Class Activities
+\end{itemize}
+
+% ---------------- Moments ----------------
+\section{Moments and Central Moments}
+
+\subsection{Central Moments}
+
+For a continuous random variable:
+\[
+E[(X-\mu_X)^n] = \int (x-\mu_X)^n f_X(x)\,dx
+\]
+
+For a discrete random variable:
+\[
+E[(X-\mu_X)^n] = \sum_k (x_k-\mu_X)^n p_X(x_k)
+\]
+
+\subsection{Special Cases}
+
+\begin{itemize}
+\item $n=0$: $E[1]=1$
+\item $n=1$: $E[X]-\mu_X=0$
+\item $n=2$: $\sigma_X^2=E[X^2]-\mu_X^2$
+\end{itemize}
+
+\subsection{Moments vs Central Moments}
+
+Moment about origin:
+\[
+E[X^n]
+\]
+
+Central moment:
+\[
+E[(X-\mu_X)^n]
+\]
+
+\subsection{Skewness}
+
+\[
+C_s=\frac{E[(X-\mu_X)^3]}{\sigma_X^3}
+\]
+
+Right skewed if $C_s>0$, left skewed if $C_s<0$.
+
+\subsection{Kurtosis}
+
+\[
+C_k=E[(X-\mu_X)^4]
+\]
+
+Large values indicate high peak near mean.
+
+% ---------------- Expectation ----------------
+\section{Properties of Expectation}
+
+\subsection{Linearity}
+
+\[
+E[aX+b]=aE[X]+b
+\]
+
+\subsection{Sum of Functions}
+
+\[
+E\left[\sum_{k=1}^{N} g_k(X)\right]
+=\sum_{k=1}^{N}E[g_k(X)]
+\]
+
+\subsection{Integral Form}
+
+\[
+E[X]=\int x f_X(x)\,dx
+\]
+
+% ---------------- Gaussian ----------------
+\section{Gaussian Random Variable}
+
+\subsection{Definition}
+
+\[
+f_X(x)=\frac{1}{\sqrt{2\pi\sigma^2}}
+\exp\left(-\frac{(x-m)^2}{2\sigma^2}\right)
+\]
+
+\subsection{Notation}
+
+\[
+X\sim N(m,\sigma^2)
+\]
+
+Standard normal: $m=0,\ \sigma^2=1$.
+
+\subsection{CDF}
+
+\[
+F_X(x)=P(X\le x)
+\]
+
+% ---------------- Functions ----------------
+\section{Standard Functions}
+
+\subsection{Error Function}
+
+\[
+\mathrm{erf}(x)=\frac{2}{\sqrt{\pi}}\int_0^x e^{-t^2}dt
+\]
+
+\subsection{Complementary Error Function}
+
+\[
+\mathrm{erfc}(x)=1-\mathrm{erf}(x)
+\]
+
+\subsection{Phi and Q Functions}
+
+\[
+\Phi(x)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^x e^{-t^2/2}dt
+\]
+
+\[
+Q(x)=1-\Phi(x)
+\]
+
+% ---------------- Relations ----------------
+\section{Relations Between $\Phi$ and $Q$}
+
+\[
+F_X(x)=\Phi\left(\frac{x-m}{\sigma}\right)
+\]
+
+\[
+P(X>x)=Q\left(\frac{x-m}{\sigma}\right)
+\]
+
+\[
+Q(x)=1-\Phi(x)
+\]
+
+% ---------------- Example ----------------
+\section{Worked Example}
+
+Given:
+\[
+f_X(x)=\frac{1}{\sqrt{8\pi}}
+\exp\left(-\frac{(x+3)^2}{8}\right)
+\]
+
+Parameters:
+\[
+m=-3,\quad \sigma^2=4,\quad \sigma=2
+\]
+
+Required probabilities are expressed using $\Phi$ and $Q$ functions.
+
+% ---------------- Other RVs ----------------
+\section{Other Continuous Random Variables}
+
+Uniform, Exponential, Laplace, and Gamma random variables are introduced through examples.
+
+Only headings and graphs are provided in the slides.
+
+% ---------------- Activities ----------------
+\section{Additional Sections}
+
+\begin{itemize}
+\item Homework Problems
+\item Problem Solving
+\item Gaussian Density Estimation Activity
+\end{itemize}
+
+% ---------------- Summary ----------------
+\section{Summary for Exam Preparation}
+
+Students should revise:
+
+\begin{itemize}
+\item Moments and central moments
+\item Properties of expectation
+\item Gaussian distribution
+\item Error, Phi, and Q functions
+\item Standard relations and identities
+\item Worked example method
+\end{itemize}
+
+% ---------------- Reference ----------------
+\section*{Reference}
+
+ChatGPT Generation Link:
+
+https://chatgpt.com/share/698762b2-cbbc-8000-bea7-028d40a063d4
+
+\end{document}
