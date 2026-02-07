@@ -1,0 +1,27 @@
+Generate a lecture scribe intended to serve as exam-oriented reference material for a closed-notes examination.
+
+Use ONLY the provided Lecture 8 slides as the authoritative context. Do not use textbooks, external knowledge, intuition, interpretation, or assumptions.
+
+CONTENT REQUIREMENTS:
+• Include every definition, notation, PDF, CDF, formula, identity, and stated result exactly as written on the slides.
+• Reproduce ALL derivations, substitutions, algebraic steps, and worked solutions fully and step-by-step IF AND ONLY IF those steps are explicitly shown on the slides.
+• If a slide states a final result without showing steps, state only that result and do not infer or add missing mathematics.
+• Fully write out all Problem Solving sections, including Problem Solving 1 and Problem Solving 2, reproducing the complete calculations for mean, variance, skewness, and kurtosis exactly as shown.
+• Fully include all Applications that appear on the slides (e.g., Packet Delay/Jitter, Image Processing/Denoising, Cloud Systems/Tail Latency, IoT/Sensor Fusion), writing out the slide text exactly and without summarization.
+• Include Homework and In-Class Activity content exactly to the extent it is presented on the slides.
+
+COVERAGE REQUIREMENT:
+• Cover the lecture from the FIRST slide to the VERY LAST slide with no omissions.
+• Do NOT compress, group, or replace later-slide content with headings or summaries.
+• Do NOT state that content is missing if it appears anywhere in the slides.
+
+ORGANIZATION:
+• Organize the scribe topic-wise (not slide-wise) while preserving the lecture’s logical flow.
+• Maintain a formal academic tone suitable for exam preparation.
+
+PROHIBITIONS:
+• Do not add explanations, intuition, interpretations, or figure descriptions unless the slide explicitly contains explanatory text.
+• Do not invent steps, examples, or commentary.
+• Do not reference any material outside the provided slides.
+
+The final output must be a complete and faithful reconstruction of Lecture 8 exactly as taught.
