@@ -1,0 +1,7 @@
+Generate a lecture scribe intended to serve as reference material for exam preparation. Use only the provided context.
+
+Coverage Constraint: You must cover every single slide in the provided file, from the first slide to the very last slide. Do not disproportionately focus on the beginning. Distribute the detail evenly to ensure the final sections of the lecture are covered with the same depth as the opening sections. Organise it based on the topics and not on the slides
+
+Content: Include all project requirements, specifications, and administrative details exactly as presented. Provide necessary detail for clarity, but avoid excessive verbosity that would prevent full coverage of the material.
+
+Structure: Organize the scribe clearly with headings that reflect the chronological progression of the slides. Do not introduce outside information or examples.
