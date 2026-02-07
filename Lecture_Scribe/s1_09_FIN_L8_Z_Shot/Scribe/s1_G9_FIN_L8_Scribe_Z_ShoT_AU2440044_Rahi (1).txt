@@ -1,0 +1,232 @@
+﻿\documentclass[11pt]{article}
+
+
+% ===================== PACKAGES =====================
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{setspace}
+
+
+% ===================== DOCUMENT =====================
+\begin{document}
+
+
+\begin{center}
+{\Large \textbf{CSE400 – Fundamentals of Probability in Computing}}\\
+\vspace{0.2cm}
+{\large \textbf{Lecture 8: Gaussian, Uniform, Exponential, and Gamma Random Variables}}\\
+\vspace{0.2cm}
+Dhaval Patel, PhD\\
+January 29, 2026
+\end{center}
+
+
+\vspace{0.4cm}
+
+
+\section*{Objective}
+This lecture introduces Gaussian random variables and standard probability functions used to evaluate probabilities. Other continuous random variables such as Uniform, Exponential, Laplace, and Gamma are also discussed.
+
+
+\section{Moments and Central Moments}
+
+
+For a continuous random variable $X$, the $n^{\text{th}}$ order \textbf{central moment} is defined as:
+\[
+\mathbb{E}[(X-\mu_X)^n] = \int (x-\mu_X)^n f_X(x)\,dx
+\]
+
+
+\subsection*{Special Cases}
+\begin{itemize}
+    \item $n = 0$:
+    \[
+    \mathbb{E}[(X-\mu_X)^0] = \mathbb{E}[1] = 1
+    \]
+
+
+    \item $n = 1$:
+    \[
+    \mathbb{E}[X-\mu_X] = \mathbb{E}[X] - \mu_X = 0
+    \]
+
+
+    \item $n = 2$ (Variance):
+    \[
+    \sigma_X^2 = \mathbb{E}[(X-\mu_X)^2]
+    \]
+    \[
+    \sigma_X^2 = \mathbb{E}[X^2] - \mu_X^2
+    \]
+\end{itemize}
+
+
+\subsection*{Higher-Order Central Moments}
+\begin{itemize}
+    \item \textbf{Skewness} ($n=3$):
+    \[
+    C_s = \frac{\mathbb{E}[(X-\mu_X)^3]}{\sigma_X^3}
+    \]
+    Positive skewness indicates right-skewed PDF, negative indicates left-skewed PDF.
+
+
+    \item \textbf{Kurtosis} ($n=4$):
+    \[
+    C_k = \mathbb{E}[(X-\mu_X)^4]
+    \]
+    A large value indicates a sharp peak near the mean.
+\end{itemize}
+
+
+\section{Properties of Expectation}
+
+
+\subsection*{Linearity of Expectation}
+For constants $a$ and $b$:
+\[
+\mathbb{E}[aX + b] = a\mathbb{E}[X] + b
+\]
+
+
+If $g(x) = g_1(x) + g_2(x) + \dots + g_N(x)$, then:
+\[
+\mathbb{E}\left[\sum_{k=1}^{N} g_k(X)\right] = \sum_{k=1}^{N} \mathbb{E}[g_k(X)]
+\]
+
+
+\section{Gaussian Random Variable}
+
+
+\subsection*{Definition}
+A random variable $X$ is Gaussian if its probability density function (PDF) is given by:
+\[
+f_X(x) = \frac{1}{\sqrt{2\pi\sigma^2}}
+\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)
+\]
+
+
+It is denoted as:
+\[
+X \sim \mathcal{N}(\mu, \sigma^2)
+\]
+
+
+\section{Standard Functions}
+
+
+\subsection*{Error Function}
+\[
+\text{erf}(x) = \frac{2}{\sqrt{\pi}} \int_{0}^{x} e^{-t^2}\,dt
+\]
+
+
+\subsection*{Complementary Error Function}
+\[
+\text{erfc}(x) = 1 - \text{erf}(x) = \frac{2}{\sqrt{\pi}} \int_{x}^{\infty} e^{-t^2}\,dt
+\]
+
+
+\subsection*{CDF of Standard Normal}
+\[
+\Phi(x) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{x} e^{-t^2/2}\,dt
+\]
+
+
+\subsection*{Q-function}
+\[
+Q(x) = \frac{1}{\sqrt{2\pi}} \int_{x}^{\infty} e^{-t^2/2}\,dt
+\]
+
+
+\textbf{Note:}
+\[
+Q(x) = 1 - \Phi(x)
+\]
+
+
+\section{Relation Between $\Phi$ and $Q$ Functions}
+
+
+For $X \sim \mathcal{N}(m, \sigma^2)$, the CDF is:
+\[
+F_X(x) = \int_{-\infty}^{x}
+\frac{1}{\sqrt{2\pi\sigma^2}}
+\exp\left(-\frac{(y-m)^2}{2\sigma^2}\right) dy
+\]
+
+
+Using substitution:
+\[
+F_X(x) = \Phi\left(\frac{x-m}{\sigma}\right)
+\]
+
+
+\subsection*{Tail Probability}
+\[
+\Pr(X > x) = Q\left(\frac{x-m}{\sigma}\right)
+\]
+
+
+\subsection*{Key Identities}
+\[
+Q(x) = 1 - \Phi(x)
+\]
+\[
+F_X(x) = 1 - Q\left(\frac{x-m}{\sigma}\right)
+\]
+
+
+\section{Worked Example}
+
+
+A random variable $X$ has PDF:
+\[
+f_X(x) = \frac{1}{\sqrt{8\pi}}
+\exp\left(-\frac{(x+3)^2}{8}\right)
+\]
+
+
+Comparing with the Gaussian PDF:
+\[
+m = -3, \quad \sigma^2 = 4, \quad \sigma = 2
+\]
+
+
+Gaussian relations:
+\[
+F_X(x) = \Phi\left(\frac{x-m}{\sigma}\right)
+\]
+\[
+\Pr(X > x) = Q\left(\frac{x-m}{\sigma}\right)
+\]
+
+
+Required probabilities:
+\begin{itemize}
+    \item $\Pr(X \le 0)$
+    \item $\Pr(X > 4)$
+    \item $\Pr(|X+3| < 2)$
+    \item $\Pr(|X-2| > 1)$
+\end{itemize}
+
+
+\textbf{Hint:} Use $Q(x)$ for right-tail probabilities and $\Phi(x)$ for left-tail probabilities.
+
+
+\section{Other Continuous Random Variables}
+\begin{itemize}
+    \item Uniform Random Variable
+    \item Exponential Random Variable
+    \item Laplace Random Variable
+    \item Gamma Random Variable (graph, special cases, and example)
+\end{itemize}
+
+
+\section{In-Class Activity}
+Gaussian Density Estimation.
+
+
+\end{document}
