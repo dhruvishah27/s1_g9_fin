@@ -1,0 +1,435 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\setstretch{1.2}
+
+\begin{document}
+
+\begin{center}
+\textbf{\Large CSE400 – Fundamentals of Probability in Computing}\\
+\vspace{0.2cm}
+\textbf{\large Lecture 3: Introduction to Probability Theory}\\
+\vspace{0.2cm}
+Instructor: Dr. Dhaval Patel, PhD\\
+Course: CSE400\\
+Institution: SEAS, Ahmedabad University\\
+Date: January 13, 2026
+\end{center}
+
+\vspace{0.5cm}
+
+\section*{1. Course Introduction and Lecture Context}
+
+This lecture marks the \textbf{formal introduction} to CSE400: \textit{Fundamentals of Probability in Computing}. The course is positioned as a mathematically grounded yet application-oriented subject that supports modern computing domains such as machine learning, communication networks, and randomized algorithms.
+
+The instructor emphasizes:
+\begin{itemize}
+    \item Long-term thinking
+    \item Learning through exploration
+    \item Intellectual risk-taking
+\end{itemize}
+
+These ideas are reinforced through motivational slides highlighting \textbf{growth mindset vs fixed mindset}, encouraging students to view challenges, failure, and feedback as essential parts of learning rather than obstacles.
+
+\section*{2. Learning Philosophy: Growth Mindset}
+
+The lecture explicitly contrasts:
+\begin{itemize}
+    \item \textbf{Growth Mindset}:
+    \begin{itemize}
+        \item Failure as an opportunity to grow
+        \item Learning from feedback
+        \item Belief that abilities improve with effort
+    \end{itemize}
+    \item \textbf{Fixed Mindset}:
+    \begin{itemize}
+        \item Avoiding challenges
+        \item Belief that abilities are predetermined
+        \item Giving up when frustrated
+    \end{itemize}
+\end{itemize}
+
+This mindset is presented as foundational for:
+\begin{itemize}
+    \item Research-oriented thinking
+    \item Probabilistic reasoning
+    \item Long-term project execution
+\end{itemize}
+
+\section*{3. Why Learn CSE400?}
+
+The motivation for learning probability is grounded in \textbf{daily life reasoning} and \textbf{engineering applications}.
+
+\subsection*{Daily Life Context}
+
+Probability appears implicitly in:
+\begin{itemize}
+    \item Conversations
+    \item Decision-making
+    \item Risk assessment
+\end{itemize}
+
+\subsection*{Engineering Applications}
+
+Explicit applications highlighted include:
+\begin{itemize}
+    \item Speech Recognition
+    \item Radar Systems
+    \item Communication Networks
+\end{itemize}
+These examples motivate the necessity of probabilistic modeling in uncertain, real-world systems.
+
+\section*{4. General Course Information}
+
+\subsection*{Instruction Team}
+
+\textbf{Instructor}
+\begin{itemize}
+    \item Dr. Dhaval Patel
+    \item Role: Instructor
+    \item Office: Faculty Office, Room 210
+    \item Email: dhaval.patel@ahduni.edu.in
+    \item Research Areas:
+    \begin{itemize}
+        \item xG Networks
+        \item Applied ML / DL / RL
+        \item Intelligent Transportation Systems
+        \item Behaviour Modelling using AI
+    \end{itemize}
+\end{itemize}
+
+\textbf{Teaching Assistants / Team Members}
+\begin{itemize}
+    \item Deep Patel – RL \& Pinching Antenna Systems
+    \item Prapti Patel – Spectrum Sensing, 5G/6G Research
+    \item Raj Koticha – Multi-Agent RL for NR-V2X
+    \item Ritu Patel – Intelligent Transportation Systems
+    \item Rushi Moliya – UAV Deployment \& Cooperative Sensing
+    \item Ura Modi – Pinching Antenna Systems
+\end{itemize}
+
+Each member’s academic year, research focus, and university email are explicitly provided in the slides.
+
+\section*{5. Active Learning Platform: Campuswire}
+
+The course adopts \textbf{Campuswire} as the central interaction platform.
+
+\subsection*{Course Sections}
+\begin{itemize}
+    \item Section-1: \url{https://campuswire.com/c/C20541104/}
+    \item Section-2: \url{https://campuswire.com/c/C766840CE/}
+\end{itemize}
+
+\subsection*{Purpose of Using Campuswire}
+\begin{itemize}
+    \item Anonymous participation to build confidence
+    \item Back-channel communication during lectures
+    \item Collaborative problem solving
+    \item Real-time polling and feedback
+    \item Direct messaging with instructor and TAs
+\end{itemize}
+Students are strongly encouraged to post queries on Campuswire as a \textbf{best practice}.
+
+\section*{6. Schedule and Logistics}
+
+\subsection*{Lecture Sessions}
+
+\textbf{Section-1}
+\begin{itemize}
+    \item 9:30 AM – 11:00 AM
+    \item Tuesday \& Thursday
+    \item GICT Room 136
+\end{itemize}
+\textbf{Section-2}
+\begin{itemize}
+    \item 1:00 PM – 2:30 PM
+    \item Tuesday \& Thursday
+    \item GICT Room 137
+\end{itemize}
+
+\subsection*{TA Hours}
+\begin{itemize}
+    \item Mode: In-person / Online
+    \item Timings: To be finalized and announced later
+\end{itemize}
+
+\section*{7. Communication and Support Policy}
+
+\subsection*{Instructor Interaction}
+\begin{itemize}
+    \item Contact Hours: 24×7 via Campuswire
+    \item Direct Messages allowed for private discussions
+    \item Emphasis on student–instructor confidentiality
+\end{itemize}
+
+\subsection*{External Engagement}
+\begin{itemize}
+    \item UGRP-8 (2026): Offline research projects
+    \item Counseling or informal discussion:
+    \begin{itemize}
+        \item “Cup of tea for 10 minutes”
+        \item Email to official ID to schedule
+    \end{itemize}
+\end{itemize}
+
+\subsection*{Important Note}
+\begin{itemize}
+    \item LaTeX tutorial and assignment submission guidelines will be provided
+\end{itemize}
+
+\section*{8. Project Component Overview (30\%)}
+
+\subsection*{Project Weightage}
+\begin{itemize}
+    \item 30\% of total course grade
+\end{itemize}
+
+\subsection*{Team Formation}
+\begin{itemize}
+    \item Deadline: 17 January 2026 (Saturday, EOD)
+\end{itemize}
+
+\subsection*{Project Structure}
+\begin{itemize}
+    \item Six milestones (M1–M6)
+    \item One submission per group per milestone
+    \item Continuous evaluation throughout the semester
+\end{itemize}
+
+\section*{9. Project Milestones (M1–M6)}
+
+\textbf{M1: Kickstart}
+\begin{itemize}
+    \item Team formation
+    \item Area identification
+    \item Background \& motivation
+    \item Problem formulation
+\end{itemize}
+\textbf{M2: Mathematical Modeling}
+\begin{itemize}
+    \item Random Variables (RV)
+    \item PMF / PDF
+    \item CDF
+    \item Multivariate RVs
+    \item Joint PMF / PDF / CDF
+\end{itemize}
+\textbf{M3: Coding}
+\begin{itemize}
+    \item Simulation
+    \item Computational implementation
+\end{itemize}
+\textbf{M4: Inference}
+\begin{itemize}
+    \item Selection and understanding of a randomized algorithm
+    \item Algorithm implementation
+\end{itemize}
+\textbf{M5: Randomized Algorithms}
+\begin{itemize}
+    \item Application to domain problem
+    \item Comparison with deterministic approaches
+    \item New inferences
+\end{itemize}
+\textbf{M6: Final Analysis}
+\begin{itemize}
+    \item Deriving bounds
+    \item Performance analysis
+    \item Final compilation and submission
+\end{itemize}
+
+\section*{10. Project Execution Guidelines}
+
+\subsection*{Required Artifacts}
+\begin{itemize}
+    \item Concept Evolution Maps
+    \item Scribes and Decision Logs
+    \item Multimodal Artifacts
+    \item Question-Driven Artifacts
+    \item Collaboration \& Team Dynamics Evidence
+\end{itemize}
+
+\subsection*{Deliverables}
+\begin{itemize}
+    \item Code
+    \item Reports
+    \item Videos
+\end{itemize}
+
+(as specified per milestone)
+
+\subsection*{Assessment}
+\begin{itemize}
+    \item Team assessment before and after mid-semester
+    \item Final project viva towards end of course
+\end{itemize}
+
+\section*{11. Submission Types}
+
+\subsection*{Submission \#1: Concept Evolution Maps}
+
+\textbf{Tools:}
+\begin{itemize}
+    \item Miro
+    \item Draw.io
+\end{itemize}
+\textbf{Purpose:}
+\begin{itemize}
+    \item Track evolution of ideas
+    \item Visual representation of problem understanding
+\end{itemize}
+
+\subsection*{Submission \#2: Scribes \& Learning Reflection Logs}
+
+\textbf{Strict Requirement}
+\begin{itemize}
+    \item Two types:
+    \begin{enumerate}
+        \item Lecture Scribes
+        \item Project Scribes
+    \end{enumerate}
+\end{itemize}
+\textbf{Lecture Scribe}
+\begin{itemize}
+    \item Assigned to two groups per lecture
+    \item 8–10 pages minimum
+    \item Reflect lecture content with structured explanations
+\end{itemize}
+\textbf{Project Scribe}
+\begin{itemize}
+    \item Decision logs:
+    \begin{itemize}
+        \item Why X over Y
+        \item Constraints
+        \item Alternatives considered
+        \item Evidence used
+        \item Trade-off matrices (cost vs performance vs risk)
+    \end{itemize}
+    \item Total: 6 bi-weekly submissions
+\end{itemize}
+
+\subsection*{Submission \#3: Multimodal Artifacts}
+
+\begin{itemize}
+    \item One video per milestone
+    \item Duration: 10–15 minutes
+    \item Focus on content, not editing
+    \item May use PPT/Google Slides
+    \item Includes:
+    \begin{itemize}
+        \item Think-aloud videos
+        \item One-minute insights
+        \item Project demos
+    \end{itemize}
+\end{itemize}
+
+\section*{12. Undergraduate Research Programme (UGRP-8)}
+
+\subsection*{Purpose of UGRP}
+\begin{itemize}
+    \item Encourage T-shaped engineers
+    \item Blend depth and breadth
+    \item Multidisciplinary exposure
+    \item Research-driven experiential learning
+\end{itemize}
+
+\subsection*{Philosophy}
+\begin{itemize}
+    \item 4D Model:
+    \begin{itemize}
+        \item Discover
+        \item Design
+        \item Develop
+        \item Deliver
+    \end{itemize}
+\end{itemize}
+
+\subsection*{Domains}
+\begin{itemize}
+    \item CS \& CSE
+    \item Data Science and AI
+    \item Modern Computer Systems
+    \item Networks, IoT, IoV
+\end{itemize}
+
+\section*{13. MICxN Research Lab Overview}
+
+\subsection*{Industry Projects}
+\begin{itemize}
+    \item 5G-enabled Intelligent Transportation Systems
+    \item AI-based crash prevention
+    \item Deep-RL smart signaling
+    \item V2X communication
+    \item Testbed development at Ahmedabad University
+\end{itemize}
+
+\section*{14. Collaborations and Research Network}
+
+\subsection*{International Collaborations}
+
+Faculty from:
+\begin{itemize}
+    \item University of Liverpool
+    \item University of Manchester
+    \item A*STAR Singapore
+    \item Boston College
+    \item NTU Singapore
+    \item Universities in Finland, Japan, Malaysia, Qatar, UK
+\end{itemize}
+
+\section*{15. Alumni and Research Outcomes}
+
+\subsection*{Alumni Placements}
+\begin{itemize}
+    \item Amazon
+    \item Google
+    \item Intel
+    \item American Express
+    \item LexisNexis
+    \item Arizona State University
+\end{itemize}
+
+\subsection*{Publications}
+\begin{itemize}
+    \item IEEE PIMRC
+    \item IEEE Transactions on Vehicular Technology
+    \item COMSNETS
+    \item NCC
+\end{itemize}
+
+\subsection*{Awards}
+\begin{itemize}
+    \item Best Paper Awards
+    \item Best Undergraduate Presentation Awards
+\end{itemize}
+
+\section*{16. Current Students at MICxN Lab}
+
+Includes:
+\begin{itemize}
+    \item UG Thesis Scholars
+    \item B.Tech Project Students
+\end{itemize}
+Research areas:
+\begin{itemize}
+    \item Spectrum sensing
+    \item O-RAN
+    \item 6G ISAC
+    \item UAV systems
+    \item Wi-Fi sensing
+    \item Pinching antennas
+\end{itemize}
+
+\section*{17. Conclusion}
+
+The lecture concludes with:
+\begin{itemize}
+    \item Open Q\&A session
+    \item Invitation to engage actively
+    \item Emphasis on research mindset and long-term learning
+\end{itemize}
+\textbf{Contact:} dhaval.patel@ahduni.edu.in
+
+\end{document}
