@@ -1,0 +1,1 @@
+﻿generate a Lecture Scribe intended to serve as reference material for exam preparation. Use only the content provided in the pdf added with this message. Include all Defintions, Assumptions, theorem statements, proofs or derivations and worked examples as given in the material, do not make up your own examples and derivations(Use the ones given in the pdf).
