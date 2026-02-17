@@ -1,5 +1,19 @@
-M2
+# M2 Project
 
-scribe-dvij desai and aadi mehta
-video-dhruvi shah and krish prajapati
-concept map-rahi prajapati
+## Project Title
+**M2**
+
+---
+
+## Team Members & Roles
+
+### Scribe
+- Dvij Desai  
+- Aadi Mehta  
+
+### Video Production
+- Dhruvi Shah  
+- Krish Prajapati  
+
+### Concept Map
+- Rahi Prajapati 
