@@ -1,0 +1,7 @@
+Generate a lecture scribe intended to serve as reference material for exam preparation.
+Use only the provided context (lecture slides and relevant textbook content).
+Include all definitions, notation, assumptions, theorem statements, proofs or derivations, and worked examples exactly as presented in the lecture materials.
+Do not introduce any new explanations, examples, or content that is not in the context.
+Do not invent or infer material beyond what is explicitly provided.
+Organize the scribe clearly with appropriate sections and headings so that it can be used for systematic revision.
+Prioritize correctness, completeness, and strict faithfulness to the lecture structure and scope.

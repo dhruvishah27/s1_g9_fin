@@ -1,0 +1,214 @@
+\documentclass[12pt]{article}
+
+% -------------------------------------------------
+% Packages
+% -------------------------------------------------
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+% -------------------------------------------------
+% Theorem Environments
+% -------------------------------------------------
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+% -------------------------------------------------
+% Title
+% -------------------------------------------------
+\title{\textbf{Lecture 8: Gaussian Density Estimation}\\
+\large Maximum Likelihood Estimation of Mean and Variance}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+% =================================================
+\section{Introduction}
+
+Gaussian Density Estimation is a fundamental technique in statistical inference and machine learning. 
+Given a dataset assumed to arise from a Gaussian distribution, the objective is to estimate the unknown parameters.
+
+The Gaussian distribution is completely determined by:
+\begin{itemize}
+    \item Mean $\mu \in \mathbb{R}$
+    \item Variance $\sigma^2 > 0$
+\end{itemize}
+
+% =================================================
+\section{Gaussian Probability Density Function}
+
+\begin{definition}[Univariate Gaussian Distribution]
+A random variable $X$ follows a Gaussian distribution with mean $\mu$ and variance $\sigma^2$ if its probability density function is:
+\begin{equation}
+f(x \mid \mu, \sigma^2)
+=
+\frac{1}{\sqrt{2\pi\sigma^2}}
+\exp\left(
+-\frac{(x-\mu)^2}{2\sigma^2}
+\right).
+\end{equation}
+\end{definition}
+
+The quadratic exponent ensures symmetry about $\mu$ and penalizes squared deviations.
+
+% =================================================
+\section{Likelihood Construction}
+
+Let the observed dataset be:
+\[
+\mathcal{D} = \{x_1, x_2, \dots, x_n\}
+\]
+
+Assume:
+\[
+x_i \overset{iid}{\sim} \mathcal{N}(\mu,\sigma^2).
+\]
+
+\subsection*{Likelihood Function}
+
+\begin{align}
+L(\mu,\sigma^2)
+&=
+\prod_{i=1}^{n}
+\frac{1}{\sqrt{2\pi\sigma^2}}
+\exp\left(
+-\frac{(x_i-\mu)^2}{2\sigma^2}
+\right) \\
+&=
+\left( \frac{1}{\sqrt{2\pi\sigma^2}} \right)^n
+\exp\left(
+-\frac{1}{2\sigma^2}
+\sum_{i=1}^{n}(x_i-\mu)^2
+\right).
+\end{align}
+
+% =================================================
+\section{Log-Likelihood}
+
+\begin{align}
+\ell(\mu,\sigma^2)
+&= \log L(\mu,\sigma^2) \\
+&=
+-\frac{n}{2}\log(2\pi)
+-\frac{n}{2}\log(\sigma^2)
+-\frac{1}{2\sigma^2}
+\sum_{i=1}^{n}(x_i-\mu)^2.
+\end{align}
+
+% =================================================
+\section{MLE of the Mean}
+
+\begin{align}
+\frac{\partial \ell}{\partial \mu}
+&=
+-\frac{1}{2\sigma^2}
+\frac{\partial}{\partial \mu}
+\sum_{i=1}^{n}(x_i-\mu)^2.
+\end{align}
+
+Since
+\[
+\frac{\partial}{\partial \mu}(x_i-\mu)^2
+=
+-2(x_i-\mu),
+\]
+
+we obtain:
+
+\begin{align}
+\frac{\partial \ell}{\partial \mu}
+=
+\frac{1}{\sigma^2}
+\sum_{i=1}^{n}(x_i-\mu).
+\end{align}
+
+Setting to zero:
+
+\begin{align}
+\sum_{i=1}^{n}(x_i-\mu) &= 0 \\
+\sum x_i - n\mu &= 0.
+\end{align}
+
+Therefore,
+
+\begin{equation}
+\boxed{
+\hat{\mu}
+=
+\frac{1}{n}\sum_{i=1}^{n} x_i
+}
+\end{equation}
+
+% =================================================
+\section{MLE of the Variance}
+
+\begin{align}
+\frac{\partial \ell}{\partial \sigma^2}
+=
+-\frac{n}{2\sigma^2}
++
+\frac{1}{2(\sigma^2)^2}
+\sum_{i=1}^{n}(x_i-\mu)^2.
+\end{align}
+
+Setting equal to zero:
+
+\begin{align}
+-\frac{n}{2\sigma^2}
++
+\frac{1}{2(\sigma^2)^2}
+\sum (x_i-\mu)^2
+=
+0.
+\end{align}
+
+Multiply both sides by $2(\sigma^2)^2$:
+
+\begin{align}
+-n\sigma^2 + \sum (x_i-\mu)^2 = 0.
+\end{align}
+
+Thus,
+
+\begin{equation}
+\boxed{
+\hat{\sigma}^2
+=
+\frac{1}{n}
+\sum_{i=1}^{n}(x_i-\hat{\mu})^2
+}
+\end{equation}
+
+% =================================================
+\section{Bias Comparison}
+
+MLE variance:
+\[
+\hat{\sigma}^2_{MLE}
+=
+\frac{1}{n}
+\sum (x_i-\hat{\mu})^2.
+\]
+
+Unbiased variance:
+\[
+s^2
+=
+\frac{1}{n-1}
+\sum (x_i-\hat{\mu})^2.
+\]
+
+% =================================================
+\section{Conclusion}
+
+Gaussian MLE reduces to minimizing squared deviations due to the quadratic structure of the Gaussian PDF. 
+The log-likelihood is concave, ensuring a unique global maximum and closed-form estimators.
+
+\end{document}
