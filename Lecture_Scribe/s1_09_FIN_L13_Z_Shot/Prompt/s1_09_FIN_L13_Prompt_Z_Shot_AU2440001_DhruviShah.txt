@@ -1,0 +1,19 @@
+Generate a lecture scribe intended to serve as exam-oriented reference material for a closed-notes examination.
+
+Use ONLY the attached Tutorial-1 document as the authoritative context. Do not use external knowledge, introduce additional assumptions, define new parameters, or apply alternative methods not explicitly justified by the tutorial.
+
+The scribe must:
+
+• Present all required definitions, notation, probability models (Multinomial, Uniform, Poisson, Normal, Binomial), and formulas necessary to solve each question, strictly as implied by the tutorial.
+• Provide complete and mathematically correct step-by-step solutions to all questions (Q1–Q10).
+• Show all intermediate algebraic steps and simplifications before stating final results.
+• Clearly write all factorials, binomial coefficients, summations, exponentials, and probability expressions in fully structured mathematical form.
+• Clearly state the final answer after each problem.
+• Avoid introducing new symbols or parameters that are not given in the Tutorial-1 document.
+• Avoid compressing derivations into unexplained jumps.
+
+Organize the scribe strictly by question number. Maintain formal academic tone suitable for exam revision. Ensure logical clarity, mathematical correctness, and completeness throughout.
+
+Do not invent content, omit necessary derivation steps, or provide commentary outside the final lecture scribe.
+
+Produce only the final lecture scribe.
