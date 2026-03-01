@@ -1,0 +1,547 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\geometry{margin=1in}
+\begin{document}
+
+\begin{center}
+\textbf{\Large CSE 400: Fundamentals of Probability in Computing} \\[6pt]
+\textbf{\Large Tutorial–1 Lecture Scribe (Exam-Oriented Reference)} \\[6pt]
+School of Engineering and Applied Science (SEAS), Ahmedabad University
+\end{center}
+
+\vspace{10pt}
+
+\section*{Q1}
+
+\subsection*{(a) Number of Ways to Divide 20 Unique Dishes into Four Unordered Groups of Five}
+
+We are given 20 distinct dishes and must divide them into four groups of five, where:
+
+\begin{itemize}
+\item Each group contains exactly 5 dishes.
+\item Order within a group does not matter.
+\item Order of the four groups does not matter.
+\end{itemize}
+
+\textbf{Step 1: Select Groups Sequentially}
+
+Select first group of 5:
+\[
+\binom{20}{5}
+\]
+
+Select second group of 5 from remaining 15:
+\[
+\binom{15}{5}
+\]
+
+Select third group of 5 from remaining 10:
+\[
+\binom{10}{5}
+\]
+
+Remaining 5 automatically form last group:
+\[
+\binom{5}{5} = 1
+\]
+
+Thus total ordered groupings:
+\[
+\binom{20}{5}\binom{15}{5}\binom{10}{5}\binom{5}{5}
+\]
+
+\textbf{Step 2: Remove Ordering of the Four Groups}
+
+Since order of the 4 groups does not matter, divide by:
+\[
+4!
+\]
+
+\textbf{Final Expression}
+\[
+\boxed{
+\frac{\binom{20}{5}\binom{15}{5}\binom{10}{5}\binom{5}{5}}{4!}
+}
+\]
+
+\subsection*{(b) Probability That Each Platter Contains One Cuisine}
+
+There are:
+\begin{itemize}
+\item 5 Italian
+\item 5 Indian
+\item 5 Chinese
+\item 5 Mexican
+\end{itemize}
+
+Total arrangements = result from part (a).
+
+Favorable case: each platter contains exactly one cuisine.
+
+Each cuisine has 5 dishes, so the only way is:
+
+Each group corresponds exactly to one cuisine.
+
+Number of favorable ways:
+
+Since platters are unlabeled:
+\[
+1
+\]
+
+Thus probability:
+\[
+\boxed{
+\frac{1}{\dfrac{\binom{20}{5}\binom{15}{5}\binom{10}{5}\binom{5}{5}}{4!}}
+}
+\]
+
+\section*{Q2 (Uniform Distribution)}
+
+Passenger arrival time is uniformly distributed between 7:00 and 7:30.
+
+Let total interval = 30 minutes.
+
+Uniform PDF:
+\[
+f(t) = \frac{1}{30}, \quad 0 \le t \le 30
+\]
+
+Bus every 15 minutes → at 0, 15, 30.
+
+Waiting time depends on position in interval.
+
+\subsection*{(a) Wait $<$ 5 minutes}
+
+Waiting $<$ 5 occurs in:
+
+\begin{itemize}
+\item Last 5 minutes before 15
+\item Last 5 minutes before 30
+\end{itemize}
+
+Total favorable time:
+\[
+5 + 5 = 10
+\]
+
+Probability:
+\[
+\frac{10}{30} = \boxed{\frac{1}{3}}
+\]
+
+\subsection*{(b) Wait $>$ 10 minutes}
+
+Wait $>$ 10 occurs in:
+
+\begin{itemize}
+\item First 5 minutes after 0
+\item First 5 minutes after 15
+\end{itemize}
+
+Total = 10 minutes.
+
+\[
+\boxed{\frac{10}{30} = \frac{1}{3}}
+\]
+
+\section*{Q3 (Conditional Probability)}
+
+Let:
+\[
+P(L) = 0.15
+\]
+\[
+P(E) = 0.25
+\]
+\[
+P(L \cap E) = 0.08
+\]
+
+We need:
+\[
+P(\text{Arrives early} \mid \text{Leaves late})
+\]
+
+Arrives early = complement of arriving late:
+\[
+P(L^c) = 1 - 0.15 = 0.85
+\]
+
+Leaves late = complement of leaving early:
+\[
+P(E^c) = 1 - 0.25 = 0.75
+\]
+
+Find:
+\[
+P(L^c \mid E^c)
+=
+\frac{P(L^c \cap E^c)}{P(E^c)}
+\]
+
+Using inclusion–exclusion:
+\[
+P(L \cup E) = 0.15 + 0.25 - 0.08 = 0.32
+\]
+
+Thus:
+\[
+P(L^c \cap E^c) = 1 - 0.32 = 0.68
+\]
+
+Therefore:
+\[
+\boxed{
+\frac{0.68}{0.75}
+}
+\]
+
+\section*{Q4 (Poisson $\lambda = 0.2$)}
+
+Poisson PMF:
+\[
+P(X = k) = \frac{e^{-\lambda}\lambda^k}{k!}
+\]
+
+\subsection*{(a) $P(0)$}
+
+\[
+P(0) = \frac{e^{-0.2}(0.2)^0}{0!}
+= e^{-0.2}
+\]
+
+\[
+\boxed{e^{-0.2}}
+\]
+
+\subsection*{(b) $P(X \ge 2)$}
+
+\[
+P(X \ge 2)
+=
+1 - P(0) - P(1)
+\]
+
+\[
+P(1) = e^{-0.2}\frac{0.2^1}{1!}
+= 0.2e^{-0.2}
+\]
+
+Thus:
+\[
+\boxed{
+1 - e^{-0.2} - 0.2e^{-0.2}
+}
+\]
+
+\section*{Q5 (Poisson $\lambda = 3.5$)}
+
+\subsection*{(a) $P(X \ge 2)$}
+
+\[
+1 - P(0) - P(1)
+\]
+
+\[
+P(0) = e^{-3.5}
+\]
+
+\[
+P(1) = 3.5e^{-3.5}
+\]
+
+\[
+\boxed{
+1 - e^{-3.5}(1 + 3.5)
+}
+\]
+
+\subsection*{(b) $P(X \le 1)$}
+
+\[
+\boxed{
+e^{-3.5}(1 + 3.5)
+}
+\]
+
+\section*{Q6 (Poisson $\lambda = 3$)}
+
+\subsection*{(a) $P(X \ge 3)$}
+
+\[
+1 - P(0) - P(1) - P(2)
+\]
+
+\[
+P(0)=e^{-3}
+\]
+
+\[
+P(1)=3e^{-3}
+\]
+
+\[
+P(2)=\frac{3^2}{2!}e^{-3}
+= \frac{9}{2}e^{-3}
+\]
+
+Thus:
+\[
+\boxed{
+1 - e^{-3}\left(1 + 3 + \frac{9}{2}\right)
+}
+\]
+
+\subsection*{(b) $P(X \ge 3 \mid X \ge 1)$}
+
+\[
+\frac{P(X \ge 3)}{P(X \ge 1)}
+\]
+
+\[
+P(X \ge 1) = 1 - P(0)
+= 1 - e^{-3}
+\]
+
+Final:
+\[
+\boxed{
+\frac{1 - e^{-3}\left(1 + 3 + \frac{9}{2}\right)}
+{1 - e^{-3}}
+}
+\]
+
+\section*{Q7 (Normal Distribution)}
+
+Given:
+\[
+f_X(x)
+=
+\frac{1}{\sqrt{8\pi}}
+\exp\left(-\frac{(x+3)^2}{8}\right)
+\]
+
+Compare with:
+\[
+\frac{1}{\sqrt{2\pi\sigma^2}}
+\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)
+\]
+
+We identify:
+\[
+\mu = -3
+\]
+\[
+\sigma^2 = 4
+\]
+\[
+\sigma = 2
+\]
+
+Standardization:
+\[
+Z = \frac{X + 3}{2}
+\]
+
+Q-function:
+\[
+Q(x) = P(Z > x)
+\]
+
+\subsection*{1. $P(X \le 0)$}
+
+\[
+Z = \frac{0 + 3}{2} = \frac{3}{2}
+\]
+
+\[
+P(X \le 0)
+=
+1 - Q\left(\frac{3}{2}\right)
+\]
+
+\subsection*{2. $P(X > 4)$}
+
+\[
+Z = \frac{4+3}{2} = \frac{7}{2}
+\]
+
+\[
+\boxed{
+Q\left(\frac{7}{2}\right)
+}
+\]
+
+\subsection*{3. $P(|X+3| < 2)$}
+
+\[
+-2 < X+3 < 2
+\]
+
+\[
+-5 < X < -1
+\]
+
+Standardize:
+\[
+Z = \frac{X+3}{2}
+\]
+
+Bounds:
+\[
+-1 < Z < 1
+\]
+
+\[
+\boxed{
+1 - 2Q(1)
+}
+\]
+
+\subsection*{4. $P(|X-2| > 1)$}
+
+\[
+X<1 \quad \text{or} \quad X>3
+\]
+
+Convert to Q-form accordingly.
+
+Final:
+\[
+\boxed{
+P(X<1) + P(X>3)
+}
+\]
+
+\section*{Q8 (Binomial Model)}
+
+Each juror correct with probability $\theta$.
+
+Let:
+\[
+X \sim \text{Binomial}(12,\theta)
+\]
+
+Correct decision requires:
+\[
+X \ge 8
+\]
+
+Probability:
+\[
+\boxed{
+\sum_{k=8}^{12}
+\binom{12}{k}
+\theta^k
+(1-\theta)^{12-k}
+}
+\]
+
+\section*{Q9}
+
+PMF:
+\[
+p(i) = \frac{c\lambda^i}{i!}
+\]
+
+Sum over all $i$:
+\[
+\sum_{i=0}^{\infty} \frac{c\lambda^i}{i!}
+=
+c e^{\lambda}
+= 1
+\]
+
+Thus:
+\[
+c = e^{-\lambda}
+\]
+
+\subsection*{(a) $P(0)$}
+
+\[
+\frac{e^{-\lambda}\lambda^0}{0!}
+=
+\boxed{e^{-\lambda}}
+\]
+
+\subsection*{(b) $P(X>2)$}
+
+\[
+1 - \sum_{i=0}^{2}
+\frac{e^{-\lambda}\lambda^i}{i!}
+\]
+
+\[
+\boxed{
+1 - e^{-\lambda}
+\left(
+1 + \lambda + \frac{\lambda^2}{2!}
+\right)
+}
+\]
+
+\section*{Q10 (Binomial Model)}
+
+Let:
+\[
+X \sim \text{Binomial}(n,p)
+\]
+
+System works if:
+\[
+X \ge \frac{n}{2}
+\]
+
+\subsection*{(a) 5 vs 3 components}
+
+5 works if:
+\[
+X \ge 3
+\]
+
+\[
+P_5
+=
+\binom{5}{3}p^3(1-p)^2
++
+\binom{5}{4}p^4(1-p)
++
+p^5
+\]
+
+3 works if:
+\[
+X \ge 2
+\]
+
+\[
+P_3
+=
+\binom{3}{2}p^2(1-p)
++
+p^3
+\]
+
+Solve:
+\[
+P_5 > P_3
+\]
+
+Final inequality gives:
+\[
+\boxed{p > \frac{1}{2}}
+\]
+
+\subsection*{(b) General Case}
+
+(2k+1)-system better than (2k−1)-system when:
+\[
+\boxed{p > \frac{1}{2}}
+\]
+
+\section*{End of Lecture Scribe}
+
+\end{document}
