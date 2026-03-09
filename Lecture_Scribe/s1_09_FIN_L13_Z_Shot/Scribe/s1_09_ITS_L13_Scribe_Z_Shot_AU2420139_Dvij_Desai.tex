@@ -1,0 +1,565 @@
+\documentclass[12pt]{article}
+
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{enumitem}
+
+\geometry{margin=1in}
+\setstretch{1.25}
+
+\title{CSE 400: Fundamentals of Probability in Computing\\
+Tutorial 1 Solutions (Lecture 13 Applications)}
+\date{}
+\author{School of Engineering and Applied Science\\Ahmedabad University}
+
+\begin{document}
+
+\maketitle
+
+\section*{Introduction}
+
+This document presents the detailed solutions to Tutorial 1 problems covering applications of probability theory including multinomial counting, uniform distributions, conditional probability, Poisson processes, Gaussian distributions, binomial decision models, probability mass functions, and system reliability analysis.
+
+\newpage
+
+\section{Question 1: Multinomial Partitioning}
+
+Twenty distinct dishes must be divided into four groups of five dishes each.
+
+\subsection*{(a) Total number of ways}
+
+Since:
+
+\begin{itemize}
+\item dishes are distinct
+\item order within groups does not matter
+\item order of the groups themselves does not matter
+\end{itemize}
+
+We use the multinomial partition formula.
+
+First select 5 dishes for the first group:
+
+\[
+\binom{20}{5}
+\]
+
+Then select 5 from remaining 15:
+
+\[
+\binom{15}{5}
+\]
+
+Then choose 5 from remaining 10:
+
+\[
+\binom{10}{5}
+\]
+
+The final 5 automatically form the last group.
+
+Thus ordered grouping:
+
+\[
+\binom{20}{5}\binom{15}{5}\binom{10}{5}
+\]
+
+Since groups are identical we divide by \(4!\).
+
+\[
+\text{Total ways}=
+\frac{20!}{(5!)^4 4!}
+\]
+
+\subsection*{(b) Probability that each platter contains a single cuisine}
+
+There are exactly 5 dishes from each cuisine.
+
+The only possible arrangement is that each cuisine forms one platter.
+
+Thus favorable arrangements = 1.
+
+\[
+P=
+\frac{1}{\frac{20!}{(5!)^4 4!}}
+\]
+
+\[
+P=
+\frac{(5!)^4 4!}{20!}
+\]
+
+\newpage
+
+\section{Question 2: Uniform Arrival Time}
+
+A passenger arrives uniformly between 7:00 and 7:30.
+
+\subsection*{(a) Waiting time less than 5 minutes}
+
+This occurs if arrival happens within the last 5 minutes before a bus.
+
+Intervals:
+
+\[
+7:10-7:15
+\]
+
+\[
+7:25-7:30
+\]
+
+Total favorable time:
+
+\[
+5+5=10 \text{ minutes}
+\]
+
+Total sample space:
+
+\[
+30 \text{ minutes}
+\]
+
+\[
+P(\text{wait}<5)=\frac{10}{30}=\frac{1}{3}
+\]
+
+\subsection*{(b) Waiting time more than 10 minutes}
+
+Intervals:
+
+\[
+7:00-7:05
+\]
+
+\[
+7:15-7:20
+\]
+
+Total favorable time:
+
+\[
+10 \text{ minutes}
+\]
+
+\[
+P(\text{wait}>10)=\frac{10}{30}=\frac{1}{3}
+\]
+
+\newpage
+
+\section{Question 3: Conditional Probability}
+
+Let
+
+\[
+L = \text{arrives late}
+\]
+
+\[
+E = \text{leaves early}
+\]
+
+Given
+
+\[
+P(L)=0.15
+\]
+
+\[
+P(E)=0.25
+\]
+
+\[
+P(L\cap E)=0.08
+\]
+
+We need
+
+\[
+P(L^c|E^c)
+\]
+
+\subsection*{Step 1: Complement probabilities}
+
+\[
+P(E^c)=1-P(E)
+\]
+
+\[
+P(E^c)=1-0.25=0.75
+\]
+
+\subsection*{Step 2: Compute union}
+
+\[
+P(L\cup E)=P(L)+P(E)-P(L\cap E)
+\]
+
+\[
+=0.15+0.25-0.08
+\]
+
+\[
+=0.32
+\]
+
+\subsection*{Step 3: De Morgan's law}
+
+\[
+P(L^c\cap E^c)=1-P(L\cup E)
+\]
+
+\[
+=1-0.32=0.68
+\]
+
+\subsection*{Step 4: Conditional probability}
+
+\[
+P(L^c|E^c)=\frac{P(L^c\cap E^c)}{P(E^c)}
+\]
+
+\[
+=\frac{0.68}{0.75}
+\]
+
+\[
+\approx0.907
+\]
+
+\newpage
+
+\section{Question 4: Poisson Model for Typographical Errors}
+
+Mean number of errors:
+
+\[
+\lambda=0.2
+\]
+
+\[
+X\sim Poisson(0.2)
+\]
+
+Poisson PMF:
+
+\[
+P(X=k)=\frac{e^{-\lambda}\lambda^k}{k!}
+\]
+
+\subsection*{(a) Probability of zero errors}
+
+\[
+P(X=0)=\frac{e^{-0.2}(0.2)^0}{0!}
+\]
+
+\[
+P(X=0)=e^{-0.2}
+\]
+
+\[
+P(X=0)=0.8187
+\]
+
+\subsection*{(b) Probability of two or more errors}
+
+\[
+P(X\ge2)=1-P(X=0)-P(X=1)
+\]
+
+\[
+P(X=1)=\frac{e^{-0.2}(0.2)^1}{1!}
+\]
+
+\[
+=0.2e^{-0.2}
+\]
+
+\[
+=0.1637
+\]
+
+\[
+P(X\ge2)=1-0.8187-0.1637
+\]
+
+\[
+P(X\ge2)=0.0176
+\]
+
+\newpage
+
+\section{Question 5: Airplane Crash Model}
+
+\[
+X\sim Poisson(3.5)
+\]
+
+\subsection*{(a) At least two accidents}
+
+\[
+P(X\ge2)=1-P(X=0)-P(X=1)
+\]
+
+\[
+P(X=0)=e^{-3.5}=0.0302
+\]
+
+\[
+P(X=1)=3.5e^{-3.5}=0.1057
+\]
+
+\[
+P(X\ge2)=1-0.0302-0.1057
+\]
+
+\[
+P(X\ge2)=0.8641
+\]
+
+\subsection*{(b) At most one accident}
+
+\[
+P(X\le1)=P(X=0)+P(X=1)
+\]
+
+\[
+P(X\le1)=0.0302+0.1057
+\]
+
+\[
+P(X\le1)=0.1359
+\]
+
+\newpage
+
+\section{Question 6: Poisson Conditional Probability}
+
+\[
+X\sim Poisson(3)
+\]
+
+\subsection*{(a) Probability that \(X\ge3\)}
+
+\[
+P(X\ge3)=1-P(0)-P(1)-P(2)
+\]
+
+\[
+P(0)=e^{-3}=0.0498
+\]
+
+\[
+P(1)=3e^{-3}=0.1494
+\]
+
+\[
+P(2)=\frac{3^2}{2!}e^{-3}=0.2240
+\]
+
+\[
+P(X\ge3)=1-(0.0498+0.1494+0.2240)
+\]
+
+\[
+P(X\ge3)=0.5768
+\]
+
+\subsection*{(b) Conditional probability}
+
+\[
+P(X\ge3|X\ge1)=\frac{P(X\ge3)}{P(X\ge1)}
+\]
+
+\[
+P(X\ge1)=1-P(0)=0.9502
+\]
+
+\[
+P(X\ge3|X\ge1)=\frac{0.5768}{0.9502}
+\]
+
+\[
+P(X\ge3|X\ge1)\approx0.607
+\]
+
+\newpage
+
+\section{Question 7: Gaussian Distribution}
+
+Given
+
+\[
+f_X(x)=\frac{1}{\sqrt{8\pi}}\exp\left(-\frac{(x+3)^2}{8}\right)
+\]
+
+Comparing with
+
+\[
+\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left(-\frac{(x-m)^2}{2\sigma^2}\right)
+\]
+
+we obtain
+
+\[
+m=-3
+\]
+
+\[
+\sigma=2
+\]
+
+\subsection*{Results}
+
+\[
+P(X\le0)=\Phi\left(\frac{3}{2}\right)=1-Q\left(\frac{3}{2}\right)
+\]
+
+\[
+P(X>4)=Q\left(\frac{7}{2}\right)
+\]
+
+\[
+P(|X+3|<2)=1-2Q(1)
+\]
+
+\[
+P(|X-2|>1)=1-Q(2)+Q(3)
+\]
+
+\newpage
+
+\section{Question 8: Jury Decision}
+
+Let
+
+\[
+\theta = \text{probability a juror is correct}
+\]
+
+\[
+\alpha = \text{probability defendant is guilty}
+\]
+
+If guilty:
+
+\[
+\sum_{i=8}^{12}\binom{12}{i}\theta^i(1-\theta)^{12-i}
+\]
+
+If innocent:
+
+\[
+\sum_{i=5}^{12}\binom{12}{i}\theta^i(1-\theta)^{12-i}
+\]
+
+Total probability of correct decision:
+
+\[
+\alpha\sum_{i=8}^{12}\binom{12}{i}\theta^i(1-\theta)^{12-i}
++
+(1-\alpha)\sum_{i=5}^{12}\binom{12}{i}\theta^i(1-\theta)^{12-i}
+\]
+
+\newpage
+
+\section{Question 9: Determining PMF Constant}
+
+Given
+
+\[
+p(i)=c\frac{\lambda^i}{i!}
+\]
+
+Using normalization
+
+\[
+\sum_{i=0}^{\infty}p(i)=1
+\]
+
+\[
+c\sum_{i=0}^{\infty}\frac{\lambda^i}{i!}=1
+\]
+
+\[
+ce^\lambda=1
+\]
+
+\[
+c=e^{-\lambda}
+\]
+
+\subsection*{Results}
+
+\[
+P(X=0)=e^{-\lambda}
+\]
+
+\[
+P(X>2)=1-e^{-\lambda}-\lambda e^{-\lambda}-\frac{\lambda^2}{2}e^{-\lambda}
+\]
+
+\newpage
+
+\section{Question 10: System Reliability}
+
+Each component works with probability \(p\).
+
+\subsection*{(a) 5-component vs 3-component system}
+
+5-component reliability:
+
+\[
+\binom{5}{3}p^3(1-p)^2
++
+\binom{5}{4}p^4(1-p)
++
+p^5
+\]
+
+3-component reliability:
+
+\[
+\binom{3}{2}p^2(1-p)+p^3
+\]
+
+Simplifying the inequality:
+
+\[
+10p^3(1-p)^2+5p^4(1-p)+p^5>3p^2(1-p)+p^3
+\]
+
+This reduces to
+
+\[
+3(p-1)^2(2p-1)>0
+\]
+
+Thus
+
+\[
+p>\frac{1}{2}
+\]
+
+\subsection*{(b) General case}
+
+Difference:
+
+\[
+P_{2k+1}-P_{2k-1}
+=
+\binom{2k-1}{k}p^k(1-p)^k(2p-1)
+\]
+
+Since coefficients are positive,
+
+\[
+P_{2k+1}>P_{2k-1}
+\quad\text{iff}\quad
+p>\frac12
+\]
+
+\end{document}
