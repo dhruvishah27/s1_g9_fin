@@ -1,0 +1,194 @@
+\documentclass[12pt]{article}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\title{Lecture 18: Linear Regression}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction and Model Formulation}
+
+\subsection{Objective}
+Linear Regression models the relationship between an independent variable $X$ and a dependent variable $Y$.
+
+\subsection{The Linear Model}
+\begin{equation}
+Y = \beta_0 + \beta_1 X + \varepsilon
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $\beta_0$ = intercept
+    \item $\beta_1$ = slope
+    \item $\varepsilon$ = error term
+\end{itemize}
+
+\subsection{Assumptions}
+\begin{equation}
+\mathbb{E}[\varepsilon] = 0, \quad \mathrm{Var}(\varepsilon) = \sigma^2
+\end{equation}
+
+\begin{equation}
+\mathbb{E}[Y|X] = \beta_0 + \beta_1 X
+\end{equation}
+
+\section{Dataset Representation}
+
+Given $n$ observations:
+\[
+(x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)
+\]
+
+\section{Method of Least Squares}
+
+\subsection{Residuals}
+\begin{equation}
+e_i = y_i - (\beta_0 + \beta_1 x_i)
+\end{equation}
+
+\subsection{Cost Function}
+\begin{equation}
+S(\beta_0, \beta_1) = \sum_{i=1}^{n} \left(y_i - \beta_0 - \beta_1 x_i\right)^2
+\end{equation}
+
+\subsection{Optimization Objective}
+\begin{equation}
+\min_{\beta_0, \beta_1} S(\beta_0, \beta_1)
+\end{equation}
+
+\section{Derivation of Normal Equations}
+
+\subsection{Partial Derivative w.r.t. $\beta_0$}
+\begin{equation}
+\frac{\partial S}{\partial \beta_0}
+= -2 \sum_{i=1}^{n} (y_i - \beta_0 - \beta_1 x_i)
+\end{equation}
+
+Setting to zero:
+\begin{equation}
+\sum_{i=1}^{n} (y_i - \beta_0 - \beta_1 x_i) = 0
+\end{equation}
+
+\subsection{Partial Derivative w.r.t. $\beta_1$}
+\begin{equation}
+\frac{\partial S}{\partial \beta_1}
+= -2 \sum_{i=1}^{n} x_i (y_i - \beta_0 - \beta_1 x_i)
+\end{equation}
+
+Setting to zero:
+\begin{equation}
+\sum_{i=1}^{n} x_i (y_i - \beta_0 - \beta_1 x_i) = 0
+\end{equation}
+
+\subsection{Normal Equations}
+\begin{equation}
+\sum y_i = n \beta_0 + \beta_1 \sum x_i
+\end{equation}
+
+\begin{equation}
+\sum x_i y_i = \beta_0 \sum x_i + \beta_1 \sum x_i^2
+\end{equation}
+
+\section{Solution of Normal Equations}
+
+\subsection{Sample Means}
+\begin{equation}
+\bar{x} = \frac{1}{n} \sum x_i, \quad \bar{y} = \frac{1}{n} \sum y_i
+\end{equation}
+
+\subsection{Slope}
+\begin{equation}
+\beta_1 = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2}
+\end{equation}
+
+\subsection{Intercept}
+\begin{equation}
+\beta_0 = \bar{y} - \beta_1 \bar{x}
+\end{equation}
+
+\subsection{Regression Line}
+\begin{equation}
+\hat{y} = \beta_0 + \beta_1 x
+\end{equation}
+
+\section{Properties of Least Squares}
+
+\subsection{Line Passes Through Mean}
+\begin{equation}
+(\bar{x}, \bar{y})
+\end{equation}
+
+\subsection{Orthogonality Conditions}
+\begin{equation}
+\sum e_i = 0, \quad \sum x_i e_i = 0
+\end{equation}
+
+\section{Decomposition of Variability}
+
+\begin{equation}
+\sum (y_i - \bar{y})^2
+=
+\sum (\hat{y}_i - \bar{y})^2
++
+\sum (y_i - \hat{y}_i)^2
+\end{equation}
+
+\section{Coefficient of Determination}
+
+\begin{equation}
+R^2 = \frac{\sum (\hat{y}_i - \bar{y})^2}{\sum (y_i - \bar{y})^2}
+\end{equation}
+
+\section{Worked Example}
+
+Given:
+\[
+(1,2), (2,3), (3,5), (4,7)
+\]
+
+\subsection{Means}
+\begin{equation}
+\bar{x} = 2.5, \quad \bar{y} = 4.25
+\end{equation}
+
+\subsection{Slope}
+\begin{equation}
+\beta_1 =
+\frac{(1-2.5)(2-4.25) + (2-2.5)(3-4.25) + (3-2.5)(5-4.25) + (4-2.5)(7-4.25)}
+{(1-2.5)^2 + (2-2.5)^2 + (3-2.5)^2 + (4-2.5)^2}
+\end{equation}
+
+\begin{equation}
+= \frac{8.5}{5} = 1.7
+\end{equation}
+
+\subsection{Intercept}
+\begin{equation}
+\beta_0 = 4.25 - 1.7 \times 2.5 = 0
+\end{equation}
+
+\subsection{Final Model}
+\begin{equation}
+\hat{y} = 1.7x
+\end{equation}
+
+\section{Geometric Interpretation}
+
+The regression line minimizes vertical distances and represents the projection of $Y$ onto the space spanned by $X$ and the constant vector.
+
+\section{Summary}
+
+\begin{align}
+\beta_1 &= \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2} \\
+\beta_0 &= \bar{y} - \beta_1 \bar{x} \\
+\hat{y} &= \beta_0 + \beta_1 x \\
+R^2 &= \frac{\text{Explained Variation}}{\text{Total Variation}}
+\end{align}
+
+\end{document}
