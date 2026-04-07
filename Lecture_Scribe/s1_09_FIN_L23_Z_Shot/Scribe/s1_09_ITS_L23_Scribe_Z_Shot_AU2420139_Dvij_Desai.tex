@@ -1,0 +1,236 @@
+\documentclass[12pt]{article}
+
+% Packages
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Code styling
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red},
+    commentstyle=\color{green!60!black},
+    breaklines=true,
+    frame=single
+}
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+
+% Title
+\title{\textbf{Lecture 23: Predicting the Impossible}\\
+\large Tail Bounds and System Reliability\\
+\large Case Study: Amazon Black Friday Sale 2026}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction and Context}
+
+This lecture presents a case study based on the Amazon Black Friday Sale 2026, focusing on uncertainty in large-scale computational systems. The primary objective is to understand how probabilistic tools can be used to model extreme system loads and ensure reliability.
+
+Key challenges include:
+\begin{itemize}
+    \item Sudden traffic surges
+    \item High transaction volumes
+    \item Maintaining system stability under uncertainty
+\end{itemize}
+
+\section{Conceptual Framework}
+
+The central problem is to quantify the probability of extreme events in system load. Let $X$ denote the number of requests per unit time. The goal is to evaluate:
+\[
+P(X \geq \text{critical threshold})
+\]
+
+This leads to the study of \textbf{tail bounds}, which provide probabilistic guarantees on deviations.
+
+\section{Mathematical Foundations}
+
+\subsection{Markov's Inequality}
+
+\begin{theorem}[Markov's Inequality]
+Let $X$ be a non-negative random variable and $a > 0$. Then:
+\[
+P(X \geq a) \leq \frac{\mathbb{E}[X]}{a}
+\]
+\end{theorem}
+
+\textbf{Interpretation:}
+\begin{itemize}
+    \item Requires only the expectation
+    \item Provides a loose but general bound
+\end{itemize}
+
+\subsection{Chebyshev's Inequality}
+
+\begin{theorem}[Chebyshev's Inequality]
+Let $X$ have mean $\mu$ and variance $\sigma^2$. Then:
+\[
+P(|X - \mu| \geq k\sigma) \leq \frac{1}{k^2}
+\]
+\end{theorem}
+
+\textbf{Interpretation:}
+\begin{itemize}
+    \item Uses both mean and variance
+    \item Bounds deviation from the mean
+\end{itemize}
+
+\subsection{Chernoff Bound}
+
+\begin{theorem}[Chernoff Bound]
+For independent random variables:
+\[
+P(X \geq (1+\delta)\mu) \leq e^{-c\mu\delta^2}
+\]
+for some constant $c > 0$.
+\end{theorem}
+
+\textbf{Interpretation:}
+\begin{itemize}
+    \item Provides exponentially decreasing bounds
+    \item Requires independence assumptions
+\end{itemize}
+
+\section{Application to System Load Modeling}
+
+Let:
+\begin{itemize}
+    \item $X$: number of requests per minute
+    \item $\mu = \mathbb{E}[X]$: expected load
+\end{itemize}
+
+We estimate:
+\[
+P(X \geq \text{threshold})
+\]
+
+\subsection{Comparison of Bounds}
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Method & Input Required & Tightness & Use Case \\
+\midrule
+Markov & Mean & Loose & Minimal data \\
+Chebyshev & Mean + Variance & Moderate & General deviations \\
+Chernoff & Distribution assumptions & Tight & High confidence bounds \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Data Science Pipeline}
+
+\subsection{Data Loading}
+
+\begin{lstlisting}
+import pandas as pd
+
+df = pd.read_csv("amazon_sale_2026.csv")
+\end{lstlisting}
+
+\textbf{Purpose:} Load structured dataset for analysis.
+
+\subsection{Data Cleaning}
+
+\begin{lstlisting}
+df = df.dropna()
+df = df.drop_duplicates()
+\end{lstlisting}
+
+\textbf{Purpose:}
+\begin{itemize}
+    \item Remove missing values
+    \item Eliminate duplicate records
+\end{itemize}
+
+\subsection{Exploratory Data Analysis}
+
+\begin{lstlisting}
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.histplot(df["requests_per_minute"])
+plt.show()
+\end{lstlisting}
+
+\textbf{Purpose:}
+\begin{itemize}
+    \item Visualize distribution
+    \item Detect skewness and outliers
+\end{itemize}
+
+\subsection{Statistical Estimation}
+
+\begin{lstlisting}
+mean_load = df["requests_per_minute"].mean()
+variance_load = df["requests_per_minute"].var()
+\end{lstlisting}
+
+\textbf{Purpose:}
+\begin{itemize}
+    \item Estimate expected value
+    \item Estimate variance
+\end{itemize}
+
+\section{Linking Code to Theory}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Python Function & Theoretical Role \\
+\midrule
+\texttt{mean()} & Estimate $\mathbb{E}[X]$ \\
+\texttt{var()} & Estimate $\mathrm{Var}(X)$ \\
+Histogram & Empirical distribution \\
+Cleaning & Ensures valid inference \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{System Reliability Interpretation}
+
+The probabilistic bounds inform engineering decisions:
+
+\begin{itemize}
+    \item \textbf{Capacity Planning:} Determine required infrastructure
+    \item \textbf{Risk Assessment:} Estimate failure probability
+    \item \textbf{Performance Guarantees:} Provide worst-case bounds
+\end{itemize}
+
+\section{Analytical Insight}
+
+Exact prediction of extreme events is infeasible. However, tail bounds allow for controlled and reliable system design through probabilistic guarantees.
+
+\section{Conclusion}
+
+This lecture integrates:
+\begin{itemize}
+    \item Probability theory (tail bounds)
+    \item Data science techniques (EDA and estimation)
+    \item System design principles (reliability and scalability)
+\end{itemize}
+
+The case study demonstrates the importance of combining theoretical guarantees with empirical data analysis.
+
+\section{Key Takeaways}
+
+\begin{enumerate}
+    \item Tail bounds quantify rare events
+    \item Different inequalities offer trade-offs
+    \item Data enables parameter estimation
+    \item Theory supports robust decision-making
+\end{enumerate}
+
+\end{document}
