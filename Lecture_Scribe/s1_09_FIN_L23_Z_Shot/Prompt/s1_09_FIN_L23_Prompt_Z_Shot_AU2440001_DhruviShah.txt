@@ -1,0 +1,20 @@
+Generate a lecture scribe for Lecture 23 that serves as exam-oriented reference material.
+
+Use only the provided lecture PDF as context. Do not include any information, explanations, examples, or interpretations that are not explicitly present in the lecture material.
+
+The scribe must faithfully reconstruct the lecture content and include:
+- Definitions and notation
+- Assumptions and problem setup
+- Statements of inequalities and bounds
+- All mathematical expressions and formulations exactly as presented
+- Derivations or steps shown in the lecture
+- Case study details and numerical values exactly as given
+- Any comparisons or conclusions explicitly shown in the lecture
+
+Organize the scribe in a clear and structured manner using appropriate headings so that it can be used effectively for revision in a closed-notes exam.
+
+Ensure that:
+- The content strictly follows the lecture without adding or omitting material
+- No new intuition, simplifications, or external knowledge is introduced
+- Mathematical notation is preserved accurately
+- The writing remains precise, formal, and focused on correctness
