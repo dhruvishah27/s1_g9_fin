@@ -1,0 +1,410 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{array}
+
+\begin{document}
+
+\begin{center}
+\textbf{\Large Lecture 23: Predicting the Impossible – Tail Bounds and System Reliability}
+\end{center}
+
+\noindent\textbf{Case Study: Amazon Black Friday Sale 2026}
+
+\vspace{0.5cm}
+
+\noindent\textbf{1. Context and Scenario Setup}
+
+\begin{itemize}
+\item The \textbf{Amazon Black Friday Sale 2026} is expected to begin on: \\
+\textbf{Friday, November 27, 2026}
+
+\item Expected timeline:
+\begin{itemize}
+\item Early Deals: November 20 or 21, 2026
+\item Main Sale Period: November 25 – November 27, 2026
+\item Cyber Monday: November 30, 2026
+\end{itemize}
+\end{itemize}
+
+\vspace{0.4cm}
+
+\noindent\textbf{2. System Modeling and Uncertainty}
+
+\begin{itemize}
+\item System modeled using \textbf{random arrivals in datacenter}:
+\begin{itemize}
+\item Poisson arrivals
+\item Example:
+\begin{itemize}
+\item “$\ge k$ arrivals in 1 hour”
+\end{itemize}
+\end{itemize}
+
+\item Server interpretation:
+\begin{itemize}
+\item “Highlighted server has $\ge k$ jobs”
+\end{itemize}
+\end{itemize}
+
+\vspace{0.4cm}
+
+\noindent\textbf{3. Core Problem Statement}
+
+\begin{itemize}
+\item Need to evaluate:
+\[
+P(X \ge k)
+\]
+
+\item Used to predict:
+\begin{itemize}
+\item System failures
+\item Server overload
+\item Reliability under high traffic
+\end{itemize}
+\end{itemize}
+
+\vspace{0.4cm}
+
+\noindent\textbf{4. Key Insight from Simulation}
+
+\begin{itemize}
+\item From simulated server traffic (Poisson $\lambda = 50$):
+\begin{itemize}
+\item Crash threshold:
+\[
+k = 60
+\]
+
+\item Empirical crash rate:
+\[
+8.7\% \quad (87 \text{ crashes in 1000 minutes})
+\]
+\end{itemize}
+
+\item Statement:
+\begin{itemize}
+\item “The mean is safe. The tail is catastrophic.”
+\end{itemize}
+\end{itemize}
+
+\vspace{0.4cm}
+
+\noindent\textbf{5. Hierarchy of Probability Bounds}
+
+\textbf{Level 1: Markov’s Inequality}
+\begin{itemize}
+\item Input required:
+\[
+\text{Mean } (\mu)
+\]
+\end{itemize}
+
+\textbf{Level 2: Chebyshev’s Inequality}
+\begin{itemize}
+\item Input required:
+\[
+\text{Variance } (\sigma^2)
+\]
+\end{itemize}
+
+\textbf{Level 3: Chernoff Bound}
+\begin{itemize}
+\item Input required:
+\[
+\text{Full Distribution (MGF)}
+\]
+\end{itemize}
+
+\vspace{0.4cm}
+
+\noindent\textbf{6. Markov’s Inequality}
+
+\begin{itemize}
+\item Statement:
+\[
+P(X \ge a) \le \frac{\mu}{a}
+\]
+
+\item Decay:
+\[
+\text{Linear decay } \left(\frac{1}{k}\right)
+\]
+
+\item Observation:
+\begin{itemize}
+\item “Wasted over-estimate (decays linearly: 1/k)”
+\end{itemize}
+
+\item Example telemetry:
+\begin{itemize}
+\item Exact: 0.004
+\item Markov: 0.714 (165× too high)
+\end{itemize}
+\end{itemize}
+
+\vspace{0.4cm}
+
+\noindent\textbf{7. Chebyshev’s Inequality}
+
+\begin{itemize}
+\item Statement:
+\[
+P(X \ge a) \le \frac{\sigma^2}{(a - \mu)^2}
+\]
+
+\item Decay:
+\[
+\text{Polynomial decay } \left(\frac{1}{k^2}\right)
+\]
+
+\item Observation:
+\begin{itemize}
+\item “Decays polynomially: 1/k²”
+\end{itemize}
+
+\item Example telemetry:
+\begin{itemize}
+\item Exact: 0.004
+\item Chebyshev: 0.125 (29× too high)
+\end{itemize}
+\end{itemize}
+
+\vspace{0.4cm}
+
+\noindent\textbf{8. Chernoff Bound}
+
+\begin{itemize}
+\item General form:
+\[
+P(X \ge a) \le \min_{t>0} e^{-ta} M_X(t)
+\]
+
+\item Poisson-specific form:
+\[
+P(X \ge a) \le e^{-\lambda (r \ln r - r + 1)}, \quad r = \frac{a}{\lambda}
+\]
+
+\item Decay:
+\[
+\text{Exponential decay } (e^{-k})
+\]
+
+\item Example telemetry:
+\begin{itemize}
+\item Exact: 0.092
+\item Chernoff: 0.391 (tightest bound)
+\end{itemize}
+\end{itemize}
+
+\vspace{0.4cm}
+
+\noindent\textbf{9. Comparative Decay Behavior}
+
+\begin{itemize}
+\item Markov:
+\[
+\text{Linear decay } (1/k)
+\]
+
+\item Chebyshev:
+\[
+\text{Polynomial decay } (1/k^2)
+\]
+
+\item Chernoff:
+\[
+\text{Exponential decay } (e^{-k})
+\]
+
+\item Statement:
+\begin{itemize}
+\item “Chernoff decays exponentially, closely mapping reality.”
+\item “Markov decays linearly, remaining hopelessly pessimistic.”
+\end{itemize}
+\end{itemize}
+
+\vspace{0.4cm}
+
+\noindent\textbf{10. Case Study: Black Friday SLA Breach}
+
+\begin{itemize}
+\item Simulation:
+\[
+\lambda = 500
+\]
+
+\item Parameters:
+\begin{itemize}
+\item Average load:
+\[
+\lambda = 500 \text{ requests/min}
+\]
+
+\item SLA threshold:
+\[
+k = 600
+\]
+\end{itemize}
+
+\item Objective:
+\[
+P(X \ge 600)
+\]
+\end{itemize}
+
+\vspace{0.4cm}
+
+\noindent\textbf{11. Bound Comparison (Black Friday Scenario)}
+
+\[
+P(X \ge 550), \quad \lambda = 500
+\]
+
+\begin{itemize}
+\item Exact Risk: $\sim 1.4\%$
+\item Chernoff: $\sim 8.8\%$
+\item Chebyshev: $\sim 20\%$
+\item Markov: $\sim 90.9\%$
+\end{itemize}
+
+\vspace{0.4cm}
+
+\noindent\textbf{12. Interpretation (Explicit from Lecture)}
+
+\begin{itemize}
+\item “90\% chance of failure”
+\item Leads to:
+\begin{itemize}
+\item Massive unnecessary capacity purchase
+\end{itemize}
+\end{itemize}
+
+\vspace{0.4cm}
+
+\noindent\textbf{13. Cost of Loose Bounds}
+
+\begin{itemize}
+\item Waste Multiplier:
+\[
+\text{Waste Multiplier} = \frac{\text{Bound Estimate}}{\text{Exact Probability}}
+\]
+
+\item Example ($\lambda = 500$):
+\begin{itemize}
+\item Chernoff: 10.7× waste
+\item Chebyshev: 6,422× waste
+\item Markov: 107,039× waste
+\end{itemize}
+\end{itemize}
+
+\vspace{0.4cm}
+
+\noindent\textbf{14. Financial Interpretation}
+
+\begin{itemize}
+\item “Mathematical Over-estimation = Financial Over-provisioning”
+\item “Every time a mathematical bound over-estimates the probability of failure, the architect compensates by buying backup servers they will never use.”
+\end{itemize}
+
+\vspace{0.4cm}
+
+\noindent\textbf{15. Distribution-Based Behavior}
+
+\begin{itemize}
+\item Normal (stable batch jobs): Chernoff estimate $\approx 6\times$ waste
+\item Poisson (web requests): Chernoff estimate $\approx 8.5\times$ waste
+\item Binomial: Chernoff estimate $\approx 8.4\times$ waste
+\item Gamma (bursty, heavy-tailed): Chernoff estimate $\approx 9.5\times$ waste
+\end{itemize}
+
+\begin{itemize}
+\item “Chernoff relies on a clean MGF.”
+\item “For bursty, heavy-tailed traffic (Gamma), it can over-estimate.”
+\end{itemize}
+
+\vspace{0.4cm}
+
+\noindent\textbf{16. Engineer’s Decision Matrix}
+
+\begin{center}
+\begin{tabular}{|p{2.5cm}|p{3cm}|p{2.5cm}|p{3cm}|p{4cm}|}
+\hline
+\textbf{Method} & \textbf{Requires} & \textbf{Tail Decay} & \textbf{Tightness} & \textbf{Use Case} \\
+\hline
+Markov & Mean ($\mu$) & $1/k$ (Linear) & Loose (10--1000$\times$ over) & Only mean known \\
+\hline
+Chebyshev & Mean + Variance & $1/k^2$ (Polynomial) & Moderate (2--10$\times$ over) & Variance known \\
+\hline
+Chernoff & Full MGF & $e^{-k}$ (Exponential) & Tight ($<2\times$ for Poisson/Binomial) & SLA precision \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent\textbf{17. Class Participation: Laplace Distribution}
+
+\begin{itemize}
+\item Given:
+\[
+X \sim \text{Laplace}(\mu, b)
+\]
+
+\item Properties:
+\begin{itemize}
+\item Sharp central peak
+\item Fat, heavy tails
+\end{itemize}
+\end{itemize}
+
+\textbf{Objective}
+\begin{itemize}
+\item Derive Chernoff bound
+\end{itemize}
+
+\textbf{Stimulation Target}
+\[
+a = \mu + 3\sigma
+\]
+
+\textbf{Reminder}
+\[
+\sigma = b\sqrt{2}
+\]
+
+\vspace{0.4cm}
+
+\noindent\textbf{18. Derivation Blueprint}
+
+\textbf{Step 1:}
+\[
+M_X(t) = E[e^{tX}]
+\]
+
+\textbf{Step 2:}
+\[
+P(X \ge a) \le e^{-ta} M_X(t)
+\]
+
+\textbf{Step 3:}
+\begin{itemize}
+\item Optimize:
+\begin{itemize}
+\item Differentiate w.r.t. $t$
+\item Set derivative = 0
+\item Solve for $t$
+\end{itemize}
+\end{itemize}
+
+\textbf{Step 4:}
+\begin{itemize}
+\item Substitute optimal $t$ into inequality
+\end{itemize}
+
+\vspace{0.5cm}
+
+\begin{center}
+\textbf{End of Scribe}
+\end{center}
+
+\end{document}
