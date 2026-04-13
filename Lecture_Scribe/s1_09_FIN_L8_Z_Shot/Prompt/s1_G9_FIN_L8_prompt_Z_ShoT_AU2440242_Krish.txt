@@ -1,0 +1,20 @@
+Generate a lecture scribe intended to serve as exam-ready reference material for CSE 400: Fundamentals of Probability in Computing.
+
+Use only the provided context (lecture slides and relevant textbook material). Do not introduce any external knowledge, examples, or explanations not present in the context.
+
+The scribe must strictly follow the lecture content and include:
+- Definitions and notation
+- Assumptions and conditions
+- Statements of results or theorems
+- Proofs or derivations (only if present in the lecture)
+- Worked examples with all intermediate steps (only if present in the lecture)
+
+Maintain a clear logical structure with proper section headings so that the document can be used for revision without referring back to the original lecture.
+
+Ensure:
+- High correctness and precision
+- Faithfulness to the lecture material
+- No invented content
+- No simplifications or added intuition beyond what is given
+
+The final output should be complete, structured, and suitable for a closed-notes exam.
