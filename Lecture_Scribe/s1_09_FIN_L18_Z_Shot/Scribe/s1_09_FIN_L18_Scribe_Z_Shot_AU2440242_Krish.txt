@@ -1,0 +1,350 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+
+\title{\textbf{CSE 400: Fundamentals of Probability in Computing}\\
+Lecture 18 Scribe}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Topics Covered}
+Marginal PMF, Correlation, Covariance, Pearson's Coefficient, Joint Gaussian Random Variables
+
+%------------------------------------------------
+\section{Marginal PMF}
+
+\subsection{Definition}
+
+For discrete random variables $X$ and $Y$, the joint PMF is:
+\[
+p_{XY}(x,y) = P(X = x, Y = y)
+\]
+
+Marginal PMFs:
+\[
+p_X(x) = \sum_{y} p_{XY}(x,y), \quad
+p_Y(y) = \sum_{x} p_{XY}(x,y)
+\]
+
+\textbf{Key Idea:} Marginal PMF is obtained by summing the joint PMF over all values of the other variable.
+
+%------------------------------------------------
+\subsection{From Joint PMF Table}
+
+\begin{itemize}
+\item Row sums $\Rightarrow p_X(x)$
+\item Column sums $\Rightarrow p_Y(y)$
+\end{itemize}
+
+\[
+p_X(x_i) = \sum_j p_{ij}, \quad
+p_Y(y_j) = \sum_i p_{ij}
+\]
+
+\[
+\sum_i p_X(x_i) = 1, \quad \sum_j p_Y(y_j) = 1
+\]
+
+%------------------------------------------------
+\subsection{Example}
+
+Joint PMF:
+
+\[
+\begin{array}{c|cc}
+ & y=0 & y=1 \\
+\hline
+x=0 & \frac{1}{8} & \frac{1}{4} \\
+x=1 & \frac{3}{8} & \frac{1}{4}
+\end{array}
+\]
+
+\textbf{Marginals:}
+
+\[
+p_X(0) = \frac{1}{8} + \frac{1}{4} = \frac{3}{8}
+\]
+\[
+p_X(1) = \frac{3}{8} + \frac{1}{4} = \frac{5}{8}
+\]
+
+\[
+p_Y(0) = \frac{1}{8} + \frac{3}{8} = \frac{1}{2}
+\]
+\[
+p_Y(1) = \frac{1}{4} + \frac{1}{4} = \frac{1}{2}
+\]
+
+%------------------------------------------------
+\section{Correlation}
+
+\subsection{Definition}
+
+\[
+R_{XY} = E[XY]
+\]
+
+\begin{itemize}
+\item Expectation of product
+\item Depends on scale
+\item Computed about origin
+\end{itemize}
+
+\[
+R_{XY} = 0 \Rightarrow \text{orthogonal about origin}
+\]
+
+\textbf{Limitation:} Mixes mean, spread, and dependence.
+
+%------------------------------------------------
+\section{Covariance}
+
+\subsection{Definition}
+
+\[
+\text{Cov}(X,Y) = E[(X - \mu_X)(Y - \mu_Y)]
+\]
+
+\[
+\mu_X = E[X], \quad \mu_Y = E[Y]
+\]
+
+%------------------------------------------------
+\subsection{Algebraic Form}
+
+\[
+\text{Cov}(X,Y) = E[XY - X\mu_Y - \mu_X Y + \mu_X \mu_Y]
+\]
+
+\[
+= E[XY] - \mu_Y E[X] - \mu_X E[Y] + \mu_X \mu_Y
+\]
+
+\[
+\boxed{\text{Cov}(X,Y) = E[XY] - E[X]E[Y]}
+\]
+
+%------------------------------------------------
+\subsection{Interpretation}
+
+\begin{itemize}
+\item $\text{Cov}(X,Y) > 0$ : positive relationship
+\item $\text{Cov}(X,Y) < 0$ : negative relationship
+\item $\text{Cov}(X,Y) = 0$ : no linear relationship
+\end{itemize}
+
+\textbf{Note:} Depends on units, not strength.
+
+%------------------------------------------------
+\subsection{Properties}
+
+\begin{enumerate}
+\item Symmetry:
+\[
+\text{Cov}(X,Y) = \text{Cov}(Y,X)
+\]
+
+\item Variance:
+\[
+\text{Cov}(X,X) = \text{Var}(X)
+\]
+
+\item Linearity:
+\[
+\text{Cov}(aX+b, cY+d) = ac\,\text{Cov}(X,Y)
+\]
+
+\item Independence:
+\[
+X \perp Y \Rightarrow \text{Cov}(X,Y) = 0
+\]
+
+\end{enumerate}
+
+\textbf{Important:} Zero covariance does NOT imply independence.
+
+%------------------------------------------------
+\section{Covariance Example 1}
+
+Given:
+\[
+Y = -2X + 3
+\]
+
+\[
+XY = -2X^2 + 3X
+\]
+
+\[
+E[Y] = -2E[X] + 3
+\]
+
+\[
+\text{Cov}(X,Y) = E[-2X^2 + 3X] - E[X](-2E[X] + 3)
+\]
+
+\[
+= -2E[X^2] + 3E[X] + 2(E[X])^2 - 3E[X]
+\]
+
+\[
+= -2E[X^2] + 2(E[X])^2
+\]
+
+\[
+\text{Var}(X) = E[X^2] - (E[X])^2
+\]
+
+\[
+\boxed{\text{Cov}(X,Y) = -2 \text{Var}(X)}
+\]
+
+%------------------------------------------------
+\section{Pearson Correlation Coefficient}
+
+\[
+\rho_{XY} = \frac{\text{Cov}(X,Y)}{\sigma_X \sigma_Y}
+\]
+
+\begin{itemize}
+\item Unit-free
+\item Measures strength and direction
+\end{itemize}
+
+\[
+-1 \leq \rho_{XY} \leq 1
+\]
+
+\[
+\rho > 0 \Rightarrow \text{positive trend}
+\]
+\[
+\rho < 0 \Rightarrow \text{negative trend}
+\]
+\[
+\rho = 0 \Rightarrow \text{no linear correlation}
+\]
+
+%------------------------------------------------
+\section{Covariance Example 2}
+
+Given:
+\[
+f_{XY}(x,y) =
+\begin{cases}
+\frac{xy}{96}, & 0 < x < 4, \; 1 < y < 5 \\
+0, & \text{otherwise}
+\end{cases}
+\]
+
+\subsection*{Step 1: $E[X]$}
+
+\[
+E[X] = \frac{1}{8} \int_0^4 x^2 dx = \frac{1}{8} \cdot \frac{64}{3} = \frac{8}{3}
+\]
+
+\subsection*{Step 2: $E[Y]$}
+
+\[
+E[Y] = \frac{1}{12} \int_1^5 y^2 dy = \frac{31}{9}
+\]
+
+\subsection*{Step 3: $E[XY]$}
+
+\[
+E[XY] = E[X]E[Y] = \frac{248}{27}
+\]
+
+\subsection*{Step 4: $E[2X+3Y]$}
+
+\[
+= 2E[X] + 3E[Y] = \frac{47}{3}
+\]
+
+\subsection*{Step 5: Var(X)}
+
+\[
+E[X^2] = 8
+\]
+
+\[
+\text{Var}(X) = 8 - \left(\frac{8}{3}\right)^2 = \frac{8}{9}
+\]
+
+\subsection*{Step 6: Var(Y)}
+
+\[
+E[Y^2] = 13
+\]
+
+\[
+\text{Var}(Y) = 13 - \left(\frac{31}{9}\right)^2 = \frac{92}{81}
+\]
+
+\subsection*{Step 7: Cov(X,Y)}
+
+\[
+\text{Cov}(X,Y) = \frac{248}{27} - \frac{248}{27} = 0
+\]
+
+\subsection*{Step 8: $\rho_{XY}$}
+
+\[
+\rho_{XY} = 0
+\]
+
+%------------------------------------------------
+\section{Joint Gaussian Random Variables}
+
+\subsection{Definition}
+
+$(X,Y)$ is jointly Gaussian if:
+\begin{itemize}
+\item Joint PDF is Gaussian
+\item Marginals are Gaussian
+\end{itemize}
+
+\subsection{Joint PDF}
+
+\[
+f_{XY}(x,y) =
+\frac{1}{2\pi \sigma_X \sigma_Y \sqrt{1-\rho^2}}
+\exp\left(
+-\frac{1}{2(1-\rho^2)}
+\left[
+\left(\frac{x-\mu_X}{\sigma_X}\right)^2
++
+\left(\frac{y-\mu_Y}{\sigma_Y}\right)^2
+-2\rho
+\left(\frac{x-\mu_X}{\sigma_X}\right)
+\left(\frac{y-\mu_Y}{\sigma_Y}\right)
+\right]
+\right)
+\]
+
+\subsection{Parameters}
+
+\begin{itemize}
+\item $\mu_X, \mu_Y$ : means
+\item $\sigma_X, \sigma_Y$ : standard deviations
+\item $\rho$ : correlation coefficient
+\end{itemize}
+
+\subsection{Interpretation}
+
+If $\rho > 0$:
+\[
+\text{Higher values of } X \Rightarrow \text{Higher values of } Y
+\]
+
+\end{document}
