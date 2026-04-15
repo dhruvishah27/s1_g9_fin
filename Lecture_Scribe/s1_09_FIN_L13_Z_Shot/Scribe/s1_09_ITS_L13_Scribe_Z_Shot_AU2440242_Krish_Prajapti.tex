@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{enumitem}
+
+\title{CSE 400: Fundamentals of Probability in Computing \\ Tutorial 1 -- Complete Solutions}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Q1. Combinatorics and Probability}
+
+\subsection*{(a) Total number of ways}
+There are 20 distinct items divided into 4 groups of 5 each. Since order within groups and order of groups does not matter:
+
+\[
+\text{Total ways} = \frac{20!}{(5!)^4 \cdot 4!}
+\]
+
+\subsection*{(b) Probability}
+Only one favorable arrangement exists where each cuisine forms its own group:
+
+\[
+P = \frac{1}{\frac{20!}{(5!)^4 \cdot 4!}} = \frac{(5!)^4 \cdot 4!}{20!}
+\]
+
+\section*{Q2. Uniform Distribution}
+
+Arrival time is uniformly distributed over 30 minutes.
+
+\subsection*{(a) Waiting $<5$ minutes}
+Favorable intervals: 7:10--7:15, 7:25--7:30
+
+\[
+P = \frac{10}{30} = \frac{1}{3}
+\]
+
+\subsection*{(b) Waiting $>10$ minutes}
+Favorable intervals: 7:00--7:05, 7:15--7:20
+
+\[
+P = \frac{10}{30} = \frac{1}{3}
+\]
+
+\section*{Q3. Conditional Probability}
+
+Let $L$ = arrives late, $E$ = leaves early.
+
+\[
+P(L)=0.15,\quad P(E)=0.25,\quad P(L \cap E)=0.08
+\]
+
+\[
+P(E^c)=1-0.25=0.75
+\]
+
+\[
+P(L \cup E)=0.15+0.25-0.08=0.32
+\]
+
+\[
+P(L^c \cap E^c)=1-0.32=0.68
+\]
+
+\[
+P(L^c|E^c)=\frac{0.68}{0.75}=0.907
+\]
+
+\section*{Q4. Poisson Distribution ($\lambda=0.2$)}
+
+\[
+P(X=k)=\frac{e^{-\lambda}\lambda^k}{k!}
+\]
+
+\subsection*{(a) $P(X=0)$}
+\[
+P(X=0)=e^{-0.2}=0.8187
+\]
+
+\subsection*{(b) $P(X\ge2)$}
+\[
+P(X\ge2)=1-P(0)-P(1)
+\]
+\[
+P(1)=0.2e^{-0.2}=0.1637
+\]
+\[
+P(X\ge2)=1-0.8187-0.1637=0.0176
+\]
+
+\section*{Q5. Poisson Distribution ($\lambda=3.5$)}
+
+\subsection*{(a) $P(X\ge2)$}
+\[
+P(X\ge2)=1-P(0)-P(1)
+\]
+\[
+P(0)=0.0302,\quad P(1)=0.1057
+\]
+\[
+P(X\ge2)=0.8641
+\]
+
+\subsection*{(b) $P(X\le1)$}
+\[
+P(X\le1)=0.0302+0.1057=0.1359
+\]
+
+\section*{Q6. Poisson Distribution ($\lambda=3$)}
+
+\subsection*{(a) $P(X\ge3)$}
+\[
+P(X\ge3)=1-P(0)-P(1)-P(2)
+\]
+\[
+P(0)=0.0498,\quad P(1)=0.1494,\quad P(2)=0.2240
+\]
+\[
+P(X\ge3)=0.5768
+\]
+
+\subsection*{(b) Conditional Probability}
+\[
+P(X\ge3|X\ge1)=\frac{0.5768}{0.9502}=0.607
+\]
+
+\section*{Q7. Gaussian Random Variable}
+
+\[
+f_X(x)=\frac{1}{\sqrt{8\pi}} \exp\left(-\frac{(x+3)^2}{8}\right)
+\]
+
+\[
+m=-3,\quad \sigma=2
+\]
+
+\begin{enumerate}
+\item 
+\[
+P(X\le0)=\Phi\left(\frac{3}{2}\right)=1-Q\left(\frac{3}{2}\right)
+\]
+
+\item 
+\[
+P(X>4)=Q\left(\frac{7}{2}\right)
+\]
+
+\item 
+\[
+P(|X+3|<2)=1-2Q(1)
+\]
+
+\item 
+\[
+P(|X-2|>1)=1-Q(2)+Q(3)
+\]
+\end{enumerate}
+
+\section*{Q8. Binomial Jury Problem}
+
+\[
+\text{If guilty: } \sum_{i=8}^{12} \binom{12}{i} \theta^i (1-\theta)^{12-i}
+\]
+
+\[
+\text{If innocent: } \sum_{i=5}^{12} \binom{12}{i} \theta^i (1-\theta)^{12-i}
+\]
+
+\[
+\text{Final: }
+\]
+\[
+\alpha \sum_{i=8}^{12} \binom{12}{i} \theta^i (1-\theta)^{12-i}
++ (1-\alpha)\sum_{i=5}^{12} \binom{12}{i} \theta^i (1-\theta)^{12-i}
+\]
+
+\section*{Q9. PMF and Exponential Series}
+
+\[
+p(i)=c\frac{\lambda^i}{i!}
+\]
+
+\[
+c e^\lambda=1 \Rightarrow c=e^{-\lambda}
+\]
+
+\subsection*{(a)}
+\[
+P(X=0)=e^{-\lambda}
+\]
+
+\subsection*{(b)}
+\[
+P(X>2)=1-e^{-\lambda}-\lambda e^{-\lambda}-\frac{\lambda^2}{2}e^{-\lambda}
+\]
+
+\subsection*{CDF}
+\[
+F(a)=\sum_{x\le a} p(x)
+\]
+
+\[
+F(a)=
+\begin{cases}
+0 & a<1 \\
+\frac{1}{4} & 1\le a<2 \\
+\frac{3}{4} & 2\le a<3 \\
+\frac{7}{8} & 3\le a<4 \\
+1 & a\ge4
+\end{cases}
+\]
+
+\section*{Q10. System Reliability}
+
+\subsection*{(a)}
+
+\[
+10p^3(1-p)^2 + 5p^4(1-p) + p^5 > 3p^2(1-p) + p^3
+\]
+
+\[
+\Rightarrow p > \frac{1}{2}
+\]
+
+\subsection*{(b)}
+
+\[
+P_{2k+1}-P_{2k-1}=
+\binom{2k-1}{k} p^k (1-p)^k (2p-1)
+\]
+
+\[
+>0 \iff p>\frac{1}{2}
+\]
+
+\end{document}
