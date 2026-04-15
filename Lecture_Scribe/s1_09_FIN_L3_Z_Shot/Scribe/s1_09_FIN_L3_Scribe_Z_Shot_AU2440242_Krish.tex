@@ -1,0 +1,227 @@
+```latex
+\documentclass[12pt]{article}
+
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\setstretch{1.25}
+
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+
+\begin{document}
+
+%================ HEADER =================%
+\begin{center}
+    {\LARGE \textbf{CSE 400: Fundamentals of Probability in Computing}}\\[0.3cm]
+    {\large \textbf{Lecture 3: Introduction to Probability Theory}}\\[0.3cm]
+    \textbf{Instructor: Dr. Dhaval Patel} \\ 
+    \textbf{Date: January 13, 2026}
+\end{center}
+
+\vspace{0.5cm}
+\hrule
+\vspace{0.8cm}
+
+%================ SECTION 1 =================%
+\section{General Course Information}
+
+\subsection{Course Team}
+
+\textbf{Instructor:}
+\begin{itemize}
+    \item Dr. Dhaval Patel
+    \item Role: Instructor
+    \item Office: Faculty Office (Room-210)
+    \item Email: dhaval.patel@ahduni.edu.in
+    \item Research Areas:
+    \begin{itemize}
+        \item xG Networks
+        \item Machine Learning (ML), Deep Learning (DL), Reinforcement Learning (RL)
+        \item AutoML
+        \item Intelligent Transportation Systems
+        \item Behaviour Modelling using AI
+    \end{itemize}
+\end{itemize}
+
+\textbf{Teaching Assistants:}
+\begin{itemize}
+    \item Deep Patel – RL, Antenna Systems
+    \item Prapti Patel – Smart Sensing, Spectrum Analysis
+    \item Raj Koticha – Multi-Agent RL
+    \item Ritu Patel – Intelligent Transportation Systems
+    \item Rushi Moliya – UAV Optimization
+    \item Ura Modi – Antenna Systems
+\end{itemize}
+
+%================ PLATFORM =================%
+\subsection{Active Learning Platform: Campuswire}
+
+Campuswire is used for:
+\begin{itemize}
+    \item Anonymous participation
+    \item Back-channel communication
+    \item Collaborative learning
+    \item Real-time polling feedback
+    \item Direct messaging with instructor and TAs
+\end{itemize}
+
+\textbf{Course Links:}
+\begin{itemize}
+    \item Section 1: \url{https://campuswire.com/c/G20541104/}
+    \item Section 2: \url{https://campuswire.com/c/G766840CE/}
+\end{itemize}
+
+%================ SCHEDULE =================%
+\subsection{Schedule}
+
+\textbf{Lecture Sessions:}
+\begin{itemize}
+    \item Section 1: 9:30 AM – 11:00 AM (Tue, Thu), GICT-136
+    \item Section 2: 1:00 PM – 2:30 PM (Tue, Thu), GICT-137
+\end{itemize}
+
+\textbf{TA Hours:}
+\begin{itemize}
+    \item Mode: Online / Offline
+    \item Timings: To be announced
+\end{itemize}
+
+%================ INTERACTION =================%
+\subsection{Instructor Interaction}
+
+\begin{itemize}
+    \item 24×7 contact via Campuswire
+    \item Post queries publicly
+    \item Private discussions via DM
+    \item External engagement: UGRP, projects, counseling
+\end{itemize}
+
+%================ GRADING =================%
+\subsection{Grading Policy}
+
+\begin{itemize}
+    \item Class Participation: 5\%
+    \item Homework: 20\%
+    \item Project: 30\%
+    \item Mid-Sem Exam: 20\%
+    \item End-Sem Exam: 25\%
+\end{itemize}
+
+%================ RESOURCES =================%
+\subsection{Library Resources}
+
+\textbf{Textbooks:}
+\begin{itemize}
+    \item Sheldon Ross – \textit{First Course in Probability}
+    \item Mitzenmacher \& Upfal – \textit{Probability and Computing}
+    \item Sheldon Ross – \textit{Probability Models}
+\end{itemize}
+
+\textbf{Video Lectures:}
+\begin{itemize}
+    \item NPTEL
+    \item MIT OCW
+\end{itemize}
+
+%================ WHY =================%
+\section{Why Should We Learn CSE400?}
+
+\begin{itemize}
+    \item Used in daily life conversations
+    \item Helps quantify uncertainty
+    \item Essential in engineering and computing systems
+\end{itemize}
+
+%================ EXAMPLE =================%
+\section{Motivational Example: Nurse--Patient Conversation}
+
+\subsection{Scenario}
+A patient is given a life-saving drug. A discussion occurs between a nurse and a relative.
+
+\subsection{Conversation}
+
+\begin{enumerate}
+    \item Relative: What is the probability the drug will work? \\
+    Nurse: We will know tomorrow.
+
+    \item Relative: What is the probability? \\
+    Nurse: Each case is different.
+
+    \item Relative: Out of 100 patients, how many recover? \\
+    Nurse: Every person is different.
+
+    \item Relative: If you had to bet? \\
+    Nurse: I would bet it works.
+
+    \item Relative: Lose \$2 if it fails, gain \$1 if it works? \\
+    Nurse: This is a waste of time.
+\end{enumerate}
+
+%================ ANALYSIS =================%
+\section{Conversational Analysis}
+
+\subsection{Key Observations}
+\begin{itemize}
+    \item Relative uses probability formally
+    \item Nurse uses intuitive reasoning
+\end{itemize}
+
+\subsection{Frequency Interpretation}
+Probability is defined as:
+\[
+\text{Probability} = \frac{\text{Number of successful outcomes}}{\text{Total trials}}
+\]
+
+\subsection{Betting Interpretation}
+\[
+P(\text{success}) \geq 0.5
+\]
+
+\subsection{Rejection Insight}
+\[
+P(\text{success}) < \frac{2}{3}
+\]
+
+%================ APPLICATIONS =================%
+\section{Engineering Applications}
+
+\begin{itemize}
+    \item Speech Recognition
+    \item Radar Systems
+    \item Communication Networks
+\end{itemize}
+
+\textbf{Other Domains:}
+\begin{itemize}
+    \item Insurance
+    \item Casino
+    \item Meteorology
+\end{itemize}
+
+%================ OBJECTIVES =================%
+\section{Key Objectives}
+
+\begin{itemize}
+    \item Understand probability axioms
+    \item Learn random variables and distributions
+    \item Study expectation and transformations
+    \item Apply in algorithm analysis
+    \item Learn Chernoff and Hoeffding bounds
+\end{itemize}
+
+%================ END =================%
+\section{Conclusion}
+
+\begin{itemize}
+    \item Probability helps in decision making under uncertainty
+    \item Bridges intuition and mathematics
+    \item Core subject for computing
+\end{itemize}
+
+\end{document}
+```
