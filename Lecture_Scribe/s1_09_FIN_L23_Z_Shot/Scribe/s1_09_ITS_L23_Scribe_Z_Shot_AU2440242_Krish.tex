@@ -1,0 +1,153 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\title{\textbf{CSE 400: Fundamentals of Probability in Computing} \\
+\large Lecture 23: Tail Bounds and System Reliability}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+This lecture focuses on \textbf{tail bounds} and their role in \textbf{system reliability}, using the Amazon Black Friday Sale 2026 case study. The goal is to estimate probabilities of extreme events.
+
+\section{System Model}
+\subsection{Traffic Model}
+\begin{itemize}
+    \item Requests follow a Poisson process
+    \item Let $X$ denote number of arrivals
+\end{itemize}
+
+\subsection{Failure Condition}
+System fails when:
+\[ X \ge k \]
+
+\subsection{Objective}
+Estimate: \[ P(X \ge k) \]
+
+\section{Empirical Observation}
+\begin{itemize}
+    \item $\lambda = 50$
+    \item Threshold $k = 60$
+    \item Observed crash rate = 8.7\%
+\end{itemize}
+
+\section{Tail Bounds Framework}
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Level & Method & Input Required \\
+\midrule
+1 & Markov & Mean ($\mu$) \\
+2 & Chebyshev & Mean ($\mu$), Variance ($\sigma^2$) \\
+3 & Chernoff & Full Distribution (MGF) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Markov's Inequality}
+\subsection{Statement}
+\[ P(X \ge a) \le \frac{E[X]}{a} \]
+
+\subsection{Properties}
+\begin{itemize}
+    \item Requires only mean $\mu$
+    \item Linear decay: $1/k$
+    \item Produces large over-estimates
+\end{itemize}
+
+\section{Chebyshev's Inequality}
+\subsection{Statement}
+\[ P(|X - \mu| \ge a) \le \frac{\sigma^2}{a^2} \]
+
+\subsection{Properties}
+\begin{itemize}
+    \item Requires mean and variance
+    \item Polynomial decay: $1/k^2$
+\end{itemize}
+
+\section{Chernoff Bound}
+\subsection{General Form}
+\[ P(X \ge a) \le \min_{t > 0} e^{-ta} M_X(t) \]
+
+\subsection{Alternate Form (Poisson)}
+\[ P(X \ge a) \le e^{-a(r \ln r - r + 1)}, \quad r = \frac{a}{\lambda} \]
+
+\section{Comparison of Bounds}
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Method & Decay Type & Tightness \\
+\midrule
+Markov & Linear ($1/k$) & Loose \\
+Chebyshev & Polynomial ($1/k^2$) & Moderate \\
+Chernoff & Exponential ($e^{-k}$) & Tight \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Case Study: Black Friday SLA Breach}
+\subsection{Given}
+\begin{itemize}
+    \item $\lambda = 500$
+    \item Threshold $k = 600$
+\end{itemize}
+
+\section{Bound Comparison Results}
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+Method & Probability \\
+\midrule
+Exact & 1.4\% \\
+Chernoff & 8.8\% \\
+Chebyshev & 20\% \\
+Markov & 90.9\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Cost of Loose Bounds}
+\subsection{Waste Multiplier}
+\[ \text{Waste} = \frac{\text{Bound Estimate}}{\text{Exact Probability}} \]
+
+\subsection{Results at $\lambda = 500$}
+\begin{itemize}
+    \item Chernoff: $10.7\times$
+    \item Chebyshev: $6422\times$
+    \item Markov: $107039\times$
+\end{itemize}
+
+\section{Engineering Interpretation}
+\begin{itemize}
+    \item Over-estimation leads to over-provisioning.
+    \item Mathematical looseness leads to financial waste.
+\end{itemize}
+
+\section{Laplace Distribution Task}
+\subsection{Given}
+\begin{itemize}
+    \item $X \sim \text{Laplace}(\mu, b)$
+    \item $M_X(t) = \frac{e^{\mu t}}{1 - b^2 t^2}$ for $|t| < 1/b$
+\end{itemize}
+
+\subsection{Steps}
+\textbf{Step 1: Compute MGF}
+\[ M_X(t) = E[e^{tX}] \]
+\textbf{Step 2: Apply Chernoff}
+\[ P(X \ge a) \le e^{-ta} M_X(t) \]
+\textbf{Step 3: Optimize}
+Find $t \in (0, 1/b)$ that minimizes the bound.
+
+\section{Key Takeaways}
+\begin{itemize}
+    \item Tail probability $P(X \ge k)$ determines system failure.
+    \item Markov $<$ Chebyshev $<$ Chernoff in tightness.
+    \item More information (MGF) leads to tighter bounds.
+\end{itemize}
+
+\end{document}
